@@ -2,13 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import PageHeader from "@/components/PageHeader";
-import { coverCrop, findScreen, type Rect } from "@/lib/case/mockup";
-
-interface Mockup {
-  name: string;
-  composite: HTMLCanvasElement;
-  rect: Rect;
-}
+import { drawMockup, findScreen, type Mockup } from "@/lib/case/mockup";
+import type { MockupTemplate } from "@/lib/case/templates";
 
 const saveBlob = (blob: Blob, name: string) => {
   const a = document.createElement("a");
@@ -18,30 +13,85 @@ const saveBlob = (blob: Blob, name: string) => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 
-/** Case (proof of concept): PSD-mockup + kundens bild blir en PNG eller JPG. Allt sker i webbläsaren och inget sparas. */
+/** Bild från en signerad adress, läsbar för canvas (annars går mockupen inte att spara). */
+const loadUrl = (src: string) =>
+  new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error(src));
+    img.src = src;
+  });
+
+/** Case: kundens bild i en mockup, som PNG eller JPG. Mallarna är förberedda; en egen PSD går också. Inget sparas. */
 export default function CasePage() {
+  const [templates, setTemplates] = useState<MockupTemplate[]>([]);
+  const [urls, setUrls] = useState<Record<string, string>>({});
+  const [selected, setSelected] = useState<string | null>(null);
   const [mockup, setMockup] = useState<Mockup | null>(null);
   const [image, setImage] = useState<HTMLImageElement | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
+  useEffect(() => {
+    fetch("/api/case/mockups")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: { templates: MockupTemplate[]; urls: Record<string, string> }) => {
+        setTemplates(d.templates);
+        setUrls(d.urls);
+      })
+      .catch(() => setError("Mallarna gick inte att hämta. Ladda om sidan."));
+  }, []);
+
+  async function pickTemplate(t: MockupTemplate) {
+    setError(null);
+    setSelected(t.id);
+    setBusy("Hämtar mallen …");
+    try {
+      const url = (f: string) => urls[`${t.id}/${f}`] ?? "";
+      const [bg, screen, clip, ...layers] = await Promise.all([
+        loadUrl(url("bg.jpg")),
+        loadUrl(url("screen.png")),
+        t.clip ? loadUrl(url("clip.png")) : undefined,
+        ...t.layers.map((l) => loadUrl(url(l.file))),
+      ]);
+      setMockup({
+        name: t.id,
+        width: t.width,
+        height: t.height,
+        bg,
+        quad: t.quad,
+        aspect: t.aspect,
+        screen,
+        clip,
+        blend: t.blend,
+        layers: t.layers.map((l, i) => ({ img: layers[i]!, blend: l.blend, opacity: l.opacity, clipped: l.clipped })),
+      });
+    } catch (e) {
+      console.error("case template", e);
+      setError("Mallen gick inte att hämta. Ladda om sidan och försök igen.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
   async function loadPsd(file: File) {
     setError(null);
-    setMockup(null);
-    setBusy(true);
+    setSelected(null);
+    setBusy("Läser PSD-filen …");
     try {
       // Läses bara här, så att resten av Agency inte bär PSD-läsaren.
       const { readPsd } = await import("ag-psd");
       const psd = readPsd(await file.arrayBuffer(), { skipLayerImageData: true, skipThumbnail: true, skipLinkedFilesData: true });
       const screen = findScreen(psd, Boolean(psd.canvas));
       if (!screen.ok) return setError(screen.reason);
-      setMockup({ name: file.name.replace(/\.psd$/i, ""), composite: psd.canvas!, rect: screen.rect });
+      setMockup({ name: file.name.replace(/\.psd$/i, ""), width: psd.width, height: psd.height, bg: psd.canvas!, quad: screen.quad, aspect: screen.aspect, blend: "source-over", layers: [] });
     } catch (e) {
       console.error("case psd", e);
       setError("PSD-filen gick inte att läsa.");
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   }
 
@@ -54,20 +104,7 @@ export default function CasePage() {
   }
 
   useEffect(() => {
-    const c = canvas.current;
-    if (!c || !mockup) return;
-    const { composite, rect } = mockup;
-    c.width = composite.width;
-    c.height = composite.height;
-    const ctx = c.getContext("2d")!;
-    ctx.drawImage(composite, 0, 0);
-    if (!image) return;
-    // Vit botten först, så att en genomskinlig bild inte släpper fram mallens platshållare.
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
-    const crop = coverCrop(image.naturalWidth, image.naturalHeight, rect);
-    ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(image, crop.x, crop.y, crop.w, crop.h, rect.x, rect.y, rect.w, rect.h);
+    if (canvas.current && mockup) drawMockup(canvas.current, mockup, image);
   }, [mockup, image]);
 
   function download(type: "image/png" | "image/jpeg") {
@@ -83,22 +120,45 @@ export default function CasePage() {
 
   return (
     <div className="min-h-full bg-gray-50">
-      <PageHeader title="Case" description="Lägg kundens bild i en av era PSD-mockups och ladda ner den till caset. Inget sparas." />
-      <main className="max-w-7xl mx-auto px-6 md:px-8 pt-12 pb-16 space-y-8">
-        <div className="grid gap-6 md:grid-cols-2">
-          <label className="block">
-            <span className="font-bold text-plum-dark">1. PSD-mockup</span>
-            <span className="block text-sm text-gray-600 mb-2">Med ett smart objekt för skärmen, till exempel en MacBook eller iPad rakt framifrån.</span>
-            <input type="file" accept=".psd" disabled={busy} onChange={(e) => e.target.files?.[0] && void loadPsd(e.target.files[0])} className="block text-sm" />
+      <PageHeader title="Case" description="Lägg kundens bild i en mockup och ladda ner den till caset. Inget sparas." />
+      <main className="max-w-7xl mx-auto px-6 md:px-8 pt-12 pb-16 space-y-10">
+        <section aria-labelledby="mall">
+          <h2 id="mall" className="font-bold text-plum-dark">
+            1. Välj mall
+          </h2>
+          <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {templates.map((t) => (
+              <button
+                key={t.id}
+                onClick={() => void pickTemplate(t)}
+                aria-pressed={selected === t.id}
+                disabled={Boolean(busy)}
+                className={`bg-white rounded-lg text-left p-2 border-2 ${selected === t.id ? "border-plum-dark" : "border-gray-200"}`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- signerad adress, ingen bildoptimering */}
+                <img src={urls[`${t.id}/thumb.jpg`]} alt="" className="w-full aspect-[4/3] object-cover rounded" />
+                <span className="block mt-2 text-xs text-gray-600">{t.category}</span>
+                <span className="block font-bold text-plum-dark">{t.label}</span>
+              </button>
+            ))}
+          </div>
+          <label className="block mt-4 text-sm text-gray-700">
+            Eller en egen PSD med ett smart objekt rakt framifrån:{" "}
+            <input type="file" accept=".psd" disabled={Boolean(busy)} onChange={(e) => e.target.files?.[0] && void loadPsd(e.target.files[0])} className="text-sm" />
           </label>
-          <label className="block">
-            <span className="font-bold text-plum-dark">2. Bild till skärmen</span>
-            <span className="block text-sm text-gray-600 mb-2">Fyller skärmen utan att töjas och visas från toppen. Passar en skärmdump av en sajt.</span>
-            <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => e.target.files?.[0] && loadImage(e.target.files[0])} className="block text-sm" />
-          </label>
-        </div>
+        </section>
 
-        {busy && <p role="status" className="text-gray-700">Läser PSD-filen …</p>}
+        <label className="block">
+          <span className="font-bold text-plum-dark">2. Bild till skärmen</span>
+          <span className="block text-sm text-gray-600 mb-2">Fyller ytan utan att töjas och visas från toppen. Passar en skärmdump av en sajt eller ett tryckoriginal.</span>
+          <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => e.target.files?.[0] && loadImage(e.target.files[0])} className="block text-sm" />
+        </label>
+
+        {busy && (
+          <p role="status" className="text-gray-700">
+            {busy}
+          </p>
+        )}
         {error && (
           <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {error}
