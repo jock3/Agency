@@ -16,6 +16,7 @@ const DOES: Record<string, string> = {
   "/tillganglighet": "Kontroll mot WCAG 2.2 AA, med betyg och åtgärder i ordning.",
   "/todo": "Teamets deadlines och att göra.",
   "/kanban": "Korten i Jarvis som tavla. En flytt sparas direkt.",
+  "/case": "Mockups ur era PSD-mallar, färdiga att ladda ner till caset.",
 };
 
 export default async function HubPage({ searchParams }: { searchParams: Promise<{ nekad?: string }> }) {

@@ -1,4 +1,4 @@
-import { Accessibility, ListChecks, SquareKanban, SearchCheck, Share2, Smartphone, type LucideIcon } from "lucide-react";
+import { Accessibility, Images, ListChecks, SquareKanban, SearchCheck, Share2, Smartphone, type LucideIcon } from "lucide-react";
 
 export interface ToolLink {
   href: string;
@@ -14,6 +14,7 @@ export const TOOLS: ToolLink[] = [
   { href: "/tillganglighet", label: "Tillgänglighet", Icon: Accessibility },
   { href: "/todo", label: "Uppgifter", Icon: ListChecks },
   { href: "/kanban", label: "Kanban", Icon: SquareKanban },
+  { href: "/case", label: "Case", Icon: Images },
 ];
 
 export const toolByHref = (href: string) => TOOLS.find((t) => t.href === href)!;

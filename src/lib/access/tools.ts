@@ -4,7 +4,7 @@
  * Filen är ren (inga ikoner, ingen server-kod) så att proxyn, servern och
  * klienten kan läsa den.
  */
-export const TOOL_KEYS = ["formatkoll", "social", "audit", "tillganglighet", "todo", "kanban"] as const;
+export const TOOL_KEYS = ["formatkoll", "social", "audit", "tillganglighet", "todo", "kanban", "case"] as const;
 export type ToolKey = (typeof TOOL_KEYS)[number];
 
 export const TOOL_NAMES: Record<ToolKey, string> = {
@@ -14,10 +14,11 @@ export const TOOL_NAMES: Record<ToolKey, string> = {
   tillganglighet: "Tillgänglighet",
   todo: "Uppgifter",
   kanban: "Kanban",
+  case: "Case",
 };
 
 /** Verktyg som bara admin når. Kan inte ges till andra i kontrollcentret. */
-export const ADMIN_ONLY: readonly ToolKey[] = ["kanban"];
+export const ADMIN_ONLY: readonly ToolKey[] = ["kanban", "case"];
 /** Verktygen en admin kan ge eller ta ifrån en vanlig användare. */
 export const GRANTABLE_TOOLS: ToolKey[] = TOOL_KEYS.filter((k) => !ADMIN_ONLY.includes(k));
 
