@@ -8,7 +8,7 @@ import { PLATFORMS, platformLabel } from "@/lib/social/platforms";
 import { CATEGORIES, CATEGORY_LABEL, type CategoryStatus, type SocialReview } from "@/lib/social/categories";
 import { clipCaption } from "@/lib/formatkoll/placements";
 
-interface Picked {
+export interface Picked {
   id: string;
   blob: Blob;
   previewUrl: string;
@@ -41,7 +41,7 @@ const TARGET_BYTES = 600_000;
 
 /** Förminskar bilden i webbläsaren: Vercel tar emot högst 4,5 MB per anrop, och
  *  Claude ändå skalar ner allt över ~1 500 px. Måtten för kontrollerna mäts på originalet. */
-async function prepare(file: File): Promise<Picked> {
+export async function prepare(file: File): Promise<Picked> {
   const bitmap = await createImageBitmap(file).catch(() => null);
   if (!bitmap) throw new Error("UNREADABLE");
   const { width, height } = bitmap;
@@ -474,7 +474,7 @@ function ResultView({ result }: { result: Result }) {
   );
 }
 
-function CopyButton({ value }: { value: string }) {
+export function CopyButton({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
   async function copy() {
     try {

@@ -3,6 +3,7 @@ import SectionTabs from "@/components/SectionTabs";
 
 const TABS = [
   { href: "/social/utvardering", label: "Utvärdering" },
+  { href: "/social/bildtexter", label: "Bildtexter" },
   { href: "/social/annonser", label: "Annonsverktyg" },
 ];
 
