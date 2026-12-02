@@ -5,8 +5,9 @@ import { InstagramPostMockup } from "@/components/case/social/InstagramPost";
 import { LinkedInPostMockup } from "@/components/case/social/LinkedInPost";
 import { TikTokPostMockup } from "@/components/case/social/TikTokPost";
 
-type Platform = "instagram" | "linkedin" | "tiktok";
-const PLATFORMS: { id: Platform; label: string }[] = [
+export type Platform = "instagram" | "linkedin" | "tiktok";
+/** Mallarna för sociala medier, i samma lista som enhetsmallarna. */
+export const PLATFORMS: { id: Platform; label: string }[] = [
   { id: "instagram", label: "Instagram" },
   { id: "linkedin", label: "LinkedIn" },
   { id: "tiktok", label: "TikTok" },
@@ -24,8 +25,7 @@ const num = (v: string) => Math.max(0, Math.floor(Number(v) || 0));
  * Sociala inlägg (Instagram, LinkedIn, TikTok) med kundens bild och text. Siffror
  * visas bara om man fyller i dem: ett case ska inte visa påhittade resultat.
  */
-export default function SocialPost({ onUseInPhone, onError }: { onUseInPhone: (img: HTMLImageElement) => void; onError: (msg: string) => void }) {
-  const [platform, setPlatform] = useState<Platform>("instagram");
+export default function SocialPost({ platform, onUseInPhone, onError }: { platform: Platform; onUseInPhone: (img: HTMLImageElement) => void; onError: (msg: string) => void }) {
   const [username, setUsername] = useState("");
   const [headline, setHeadline] = useState("");
   const [text, setText] = useState("");
@@ -131,22 +131,8 @@ export default function SocialPost({ onUseInPhone, onError }: { onUseInPhone: (i
   return (
     <section aria-labelledby="socialt" className="space-y-4">
       <h2 id="socialt" className="font-bold text-plum-dark">
-        Socialt inlägg
+        2. Inlägget
       </h2>
-      <div role="radiogroup" aria-label="Plattform" className="flex flex-wrap gap-2">
-        {PLATFORMS.map((p) => (
-          <button
-            key={p.id}
-            role="radio"
-            aria-checked={platform === p.id}
-            onClick={() => setPlatform(p.id)}
-            className={`milou-btn ${platform === p.id ? "milou-btn-peach" : "milou-btn-outline"}`}
-          >
-            {p.label}
-          </button>
-        ))}
-      </div>
-
       <div className="grid gap-8 md:grid-cols-[1fr_auto]">
         <div className="grid gap-3 sm:grid-cols-2 content-start">
           <label className="text-sm text-gray-700">
@@ -207,5 +193,24 @@ export default function SocialPost({ onUseInPhone, onError }: { onUseInPhone: (i
         </div>
       </div>
     </section>
+  );
+}
+
+const THUMB_BG: Record<Platform, string> = {
+  instagram: "linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)",
+  linkedin: "#0a66c2",
+  tiktok: "linear-gradient(135deg,#111 60%,#25f4ee 60% 66%,#111 66% 80%,#fe2c55 80%)",
+};
+
+/**
+ * Ruta för plattformen i mallistan. Inte en riktig förhandsvisning: komponenterna
+ * har egna knappar, och en knapp får inte ligga i mallkortets knapp.
+ */
+export function SocialThumb({ platform }: { platform: Platform }) {
+  const label = PLATFORMS.find((p) => p.id === platform)?.label;
+  return (
+    <div aria-hidden className="flex aspect-[4/3] items-center justify-center rounded text-2xl font-extrabold text-white" style={{ background: THUMB_BG[platform] }}>
+      {label}
+    </div>
   );
 }

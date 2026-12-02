@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import PageHeader from "@/components/PageHeader";
 import { drawMockup, findScreen, type Mockup } from "@/lib/case/mockup";
 import type { MockupTemplate } from "@/lib/case/templates";
-import SocialPost from "./SocialPost";
+import SocialPost, { PLATFORMS, SocialThumb, type Platform } from "./SocialPost";
 
 const saveBlob = (blob: Blob, name: string) => {
   const a = document.createElement("a");
@@ -34,6 +34,14 @@ export default function CasePage() {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const social = PLATFORMS.find((p) => `social:${p.id}` === selected)?.id ?? null;
+
+  function pickSocial(p: Platform) {
+    setError(null);
+    setSelected(`social:${p}`);
+    setMockup(null);
+    setImage(null);
+  }
 
   useEffect(() => {
     fetch("/api/case/mockups")
@@ -45,9 +53,14 @@ export default function CasePage() {
       .catch(() => setError("Mallarna gick inte att hämta. Ladda om sidan."));
   }, []);
 
-  async function pickTemplate(t: MockupTemplate) {
+  /** Laddar en mall. Från ett socialt inlägg laddas iPhone-mallen utan att valet i listan byts. */
+  async function pickTemplate(t: MockupTemplate, select = true) {
     setError(null);
-    setSelected(t.id);
+    if (select) {
+      // Bilden från ett socialt inlägg hör inte hemma i en annan mall.
+      if (social) setImage(null);
+      setSelected(t.id);
+    }
     setBusy("Hämtar mallen …");
     try {
       const url = (f: string) => urls[`${t.id}/${f}`] ?? "";
@@ -127,7 +140,7 @@ export default function CasePage() {
           <h2 id="mall" className="font-bold text-plum-dark">
             1. Välj mall
           </h2>
-          <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {templates.map((t) => (
               <button
                 key={t.id}
@@ -142,6 +155,19 @@ export default function CasePage() {
                 <span className="block font-bold text-plum-dark">{t.label}</span>
               </button>
             ))}
+            {PLATFORMS.map((p) => (
+              <button
+                key={p.id}
+                onClick={() => pickSocial(p.id)}
+                aria-pressed={social === p.id}
+                disabled={Boolean(busy)}
+                className={`bg-white rounded-lg text-left p-2 border-2 ${social === p.id ? "border-plum-dark" : "border-gray-200"}`}
+              >
+                <SocialThumb platform={p.id} />
+                <span className="block mt-2 text-xs text-gray-600">Sociala medier</span>
+                <span className="block font-bold text-plum-dark">{p.label}</span>
+              </button>
+            ))}
           </div>
           <label className="block mt-4 text-sm text-gray-700">
             Eller en egen PSD med ett smart objekt rakt framifrån:{" "}
@@ -149,21 +175,24 @@ export default function CasePage() {
           </label>
         </section>
 
-        <label className="block">
-          <span className="font-bold text-plum-dark">2. Bild till skärmen</span>
-          <span className="block text-sm text-gray-600 mb-2">Fyller ytan utan att töjas och visas från toppen. Passar en skärmdump av en sajt eller ett tryckoriginal.</span>
-          <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => e.target.files?.[0] && loadImage(e.target.files[0])} className="block text-sm" />
-        </label>
-
-        <SocialPost
-          onError={setError}
-          onUseInPhone={(img) => {
-            const phone = templates.find((t) => t.id === "iphone-x");
-            if (!phone) return setError("iPhone-mallen saknas.");
-            setImage(img);
-            void pickTemplate(phone).then(() => canvas.current?.scrollIntoView({ behavior: "smooth" }));
-          }}
-        />
+        {social ? (
+          <SocialPost
+            platform={social}
+            onError={setError}
+            onUseInPhone={(img) => {
+              const phone = templates.find((t) => t.id === "iphone-x");
+              if (!phone) return setError("iPhone-mallen saknas.");
+              setImage(img);
+              void pickTemplate(phone, false).then(() => canvas.current?.scrollIntoView({ behavior: "smooth" }));
+            }}
+          />
+        ) : (
+          <label className="block">
+            <span className="font-bold text-plum-dark">2. Bild till skärmen</span>
+            <span className="block text-sm text-gray-600 mb-2">Fyller ytan utan att töjas och visas från toppen. Passar en skärmdump av en sajt eller ett tryckoriginal.</span>
+            <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => e.target.files?.[0] && loadImage(e.target.files[0])} className="block text-sm" />
+          </label>
+        )}
 
         {busy && (
           <p role="status" className="text-gray-700">
