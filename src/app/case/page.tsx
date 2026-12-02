@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import PageHeader from "@/components/PageHeader";
 import { drawMockup, findScreen, type Mockup } from "@/lib/case/mockup";
 import type { MockupTemplate } from "@/lib/case/templates";
+import DropZone from "./DropZone";
 import SocialPost, { PLATFORMS, SocialThumb, type Platform } from "./SocialPost";
 
 const saveBlob = (blob: Blob, name: string) => {
@@ -200,11 +201,17 @@ export default function CasePage() {
             }}
           />
         ) : (
-          <label className="block">
-            <span className="font-bold text-plum-dark">2. Bild till skärmen</span>
-            <span className="block text-sm text-gray-600 mb-2">Fyller ytan utan att töjas och visas från toppen. Passar en skärmdump av en sajt eller ett tryckoriginal.</span>
-            <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => e.target.files?.[0] && loadImage(e.target.files[0])} className="block text-sm" />
-          </label>
+          <DropZone
+            className="max-w-xl"
+            label={
+              <>
+                <span className="font-bold text-plum-dark">2. Bild till skärmen</span>
+                <span className="block text-sm text-gray-600">Fyller ytan utan att töjas och visas från toppen. Passar en skärmdump av en sajt eller ett tryckoriginal.</span>
+              </>
+            }
+            onFiles={(f) => f[0] && loadImage(f[0])}
+            onReject={setError}
+          />
         )}
 
         {busy && (

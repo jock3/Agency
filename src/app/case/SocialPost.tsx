@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { InstagramPostMockup } from "@/components/case/social/InstagramPost";
 import { LinkedInPostMockup } from "@/components/case/social/LinkedInPost";
 import { TikTokPostMockup } from "@/components/case/social/TikTokPost";
+import DropZone from "./DropZone";
 
 export type Platform = "instagram" | "linkedin" | "tiktok";
 /** Mallarna för sociala medier, i samma lista som enhetsmallarna. */
@@ -61,8 +62,8 @@ export default function SocialPost({ platform, onUseInPhone, onError }: { platfo
   const post = useRef<HTMLDivElement>(null);
   const screen = useRef<HTMLDivElement>(null);
 
-  function pick(files: FileList | null, use: (urls: string[]) => void) {
-    Promise.all(Array.from(files ?? []).map(shrink))
+  function pick(files: File[], use: (urls: string[]) => void) {
+    Promise.all(files.map(shrink))
       .then(use)
       .catch((e) => {
         console.error("case social bild", e);
@@ -182,14 +183,13 @@ export default function SocialPost({ platform, onUseInPhone, onError }: { platfo
             Text
             <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} className={input} />
           </label>
-          <label className="text-sm text-gray-700">
-            {platform === "instagram" ? "Bilder (flera blir karusell)" : platform === "tiktok" ? "Bild (stående 9:16)" : "Bild"}
-            <input type="file" accept="image/png,image/jpeg,image/webp" multiple={platform === "instagram"} onChange={(e) => pick(e.target.files, setMedia)} className="mt-1 block text-sm" />
-          </label>
-          <label className="text-sm text-gray-700">
-            Profilbild (valfri)
-            <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => pick(e.target.files, (u) => setAvatar(u[0]))} className="mt-1 block text-sm" />
-          </label>
+          <DropZone
+            label={platform === "instagram" ? "Bilder (flera blir karusell)" : platform === "tiktok" ? "Bild (stående 9:16)" : "Bild"}
+            multiple={platform === "instagram"}
+            onFiles={(f) => pick(f, setMedia)}
+            onReject={onError}
+          />
+          <DropZone label="Profilbild (valfri)" onFiles={(f) => pick(f, (u) => setAvatar(u[0]))} onReject={onError} />
           <label className="text-sm text-gray-700">
             Gilla-markeringar (tomt = visas inte)
             <input inputMode="numeric" value={likes} onChange={(e) => setLikes(e.target.value.replace(/\D/g, ""))} className={input} />
