@@ -128,7 +128,7 @@ export async function summarizeAudit(input: {
 }
 
 /** Hämtar sidans innehåll för analys. Texten kortas för att hålla nere kostnaden. */
-async function pageContext(url: string) {
+export async function pageContext(url: string) {
   const res = await safeFetch(new URL(url));
   const $ = cheerio.load(res.body);
   const heads = $("h1, h2, h3").map((_, el) => `${el.tagName}: ${$(el).text().trim()}`).get().filter((h) => h.length > 4).slice(0, 25);

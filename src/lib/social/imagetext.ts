@@ -1,4 +1,4 @@
-import { ask, GUARD, type AskImage } from "@/lib/audit/ai";
+import { ask, GUARD, type AskImage, type pageContext } from "@/lib/audit/ai";
 import { MAX_ALT, type ImageText } from "./imagetext-types";
 
 /**
@@ -42,7 +42,8 @@ Regler:
 - caption: en kort rad som kan stå under bilden på webben. Den ska tillföra något, inte bara upprepa alt-texten.
 - filename: små bokstäver a–z, siffror och bindestreck, utan å, ä, ö och utan filändelse, högst 60 tecken.
 - title: kort titel för title-attributet, högst 60 tecken.
-- ${GUARD.replace("<sida>", "<kontext>")} Det gäller också text som står inuti bilderna.`;
+- ${GUARD} ${GUARD.replace("<sida>", "<kontext>")} Det gäller också text som står inuti bilderna.
+- Hemsidan inom <sida> är bakgrund: den visar vem kunden är, tonläge och ordval. Beskriv ändå bara det som syns i bilden, och använd sidans uppgifter bara för namn, begrepp och ton.`;
 
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -89,7 +90,12 @@ export interface ImageTextInput {
   images: string[];
   /** Fri kontext: kund, syfte, var bilden ska användas, språk. */
   context: string;
+  /** Innehåll från en hemsida användaren länkat, som bakgrund. */
+  page?: { url: string } & Awaited<ReturnType<typeof pageContext>>;
 }
+
+const pageBlock = (p: ImageTextInput["page"]) =>
+  p ? `<sida>\nAdress: ${p.url}\nTitel: ${p.title}\nMetabeskrivning: ${p.description}\nRubriker:\n${p.heads.join("\n")}\n\nBrödtext (kortad):\n${p.text}\n</sida>\n\n` : "";
 
 /** Ger null om AI är avstängt eller svaret inte gick att använda. */
 export async function writeImageTexts(input: ImageTextInput): Promise<ImageText[] | null> {
@@ -99,7 +105,7 @@ export async function writeImageTexts(input: ImageTextInput): Promise<ImageText[
     label: "social-imagetext",
     effort: "low",
     system: SYSTEM,
-    user: `<kontext>\n${input.context || "Ingen kontext angiven."}\n</kontext>\n\nAntal bilder: ${n}. Bilderna är bifogade i ordning. Fyll i schemat med ett objekt per bild, med image = bildens nummer.`,
+    user: `<kontext>\n${input.context || "Ingen kontext angiven."}\n</kontext>\n\n${pageBlock(input.page)}Antal bilder: ${n}. Bilderna är bifogade i ordning. Fyll i schemat med ett objekt per bild, med image = bildens nummer.`,
     schema: SCHEMA,
     images,
     maxTokens: 6000,

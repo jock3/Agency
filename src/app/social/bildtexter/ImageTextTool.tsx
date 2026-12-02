@@ -12,6 +12,8 @@ const ERRORS: Record<string, string> = {
   IMAGE_TOO_LARGE: "Bilderna är för stora tillsammans. Ta bort någon bild.",
   BAD_IMAGE: "En av bilderna gick inte att läsa. Prova en annan fil.",
   BAD_REQUEST: "Något gick fel med uppladdningen. Försök igen.",
+  BAD_URL: "Adressen går inte att använda. Skriv en hel webbadress, till exempel milou.se.",
+  PAGE_FAILED: "Kunde inte läsa hemsidan. Kontrollera adressen eller ta bort den.",
   AI_DISABLED: "AI är avstängt. Lägg in ANTHROPIC_API_KEY i miljövariablerna.",
   AI_FAILED: "Kunde inte ta fram texterna just nu. Försök igen om en stund.",
 };
@@ -20,6 +22,7 @@ const FALLBACK = "Något gick fel. Försök igen.";
 export default function ImageTextTool({ aiOn }: { aiOn: boolean }) {
   const [images, setImages] = useState<Picked[]>([]);
   const [context, setContext] = useState("");
+  const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
   const [reading, setReading] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -86,6 +89,7 @@ export default function ImageTextTool({ aiOn }: { aiOn: boolean }) {
       const sent = images;
       const form = new FormData();
       form.set("context", context);
+      form.set("url", url);
       sent.forEach((i, n) => form.append("image", i.blob, `bild-${n + 1}.jpg`));
       const res = await fetch("/api/social/bildtexter", { method: "POST", body: form });
       const data = await res.json().catch(() => ({}));
@@ -177,6 +181,14 @@ export default function ImageTextTool({ aiOn }: { aiOn: boolean }) {
             className={`${input} resize-y`}
             placeholder="Till exempel: kund, var bilden ska användas, önskat språk eller tonläge."
           />
+        </div>
+
+        <div>
+          <label htmlFor="url" className="font-bold block mb-2">
+            Hemsida <span className="font-normal text-gray-600">(valfritt)</span>
+          </label>
+          <input id="url" type="text" inputMode="url" value={url} onChange={(e) => setUrl(e.target.value)} maxLength={500} className={input} placeholder="Till exempel: milou.se" />
+          <p className="mt-1 text-xs text-gray-600">Sidans text läses för att få rätt namn och ton. Lägg till om bilderna hör till en kund.</p>
         </div>
 
         <div>

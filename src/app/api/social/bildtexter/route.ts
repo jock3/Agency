@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { aiEnabled } from "@/lib/audit/ai";
+import { aiEnabled, pageContext } from "@/lib/audit/ai";
+import { FetchError, normalizeUrl } from "@/lib/audit/fetch";
 import { MAX_IMAGES } from "@/lib/social/checks";
 import { writeImageTexts } from "@/lib/social/imagetext";
 
@@ -26,6 +27,9 @@ export async function POST(request: NextRequest) {
   const ctx = form.get("context");
   const context = typeof ctx === "string" ? ctx.trim().slice(0, MAX_CONTEXT) : "";
 
+  const rawUrl = form.get("url");
+  const link = typeof rawUrl === "string" ? rawUrl.trim().slice(0, 500) : "";
+
   const files = form.getAll("image").filter((f): f is File => typeof f !== "string");
   if (files.length === 0) return fail("EMPTY");
   if (files.length > MAX_IMAGES) return fail("TOO_MANY_IMAGES");
@@ -43,7 +47,18 @@ export async function POST(request: NextRequest) {
 
   if (!aiEnabled()) return fail("AI_DISABLED", 503);
 
-  const texts = await writeImageTexts({ images, context });
+  // Hemsidan hämtas bara efter att allt annat är godkänt, och via den säkra hämtningen (blockerar interna adresser).
+  let page;
+  if (link) {
+    try {
+      const target = normalizeUrl(link);
+      page = { url: target.href, ...(await pageContext(target.href)) };
+    } catch (err) {
+      return fail(err instanceof FetchError && (err.code === "INVALID_URL" || err.code === "BLOCKED_HOST") ? "BAD_URL" : "PAGE_FAILED");
+    }
+  }
+
+  const texts = await writeImageTexts({ images, context, page });
   if (!texts) return fail("AI_FAILED", 502);
   return NextResponse.json({ texts });
 }
