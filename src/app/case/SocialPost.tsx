@@ -21,6 +21,29 @@ const PIXEL_RATIO = 3;
 
 const num = (v: string) => Math.max(0, Math.floor(Number(v) || 0));
 
+/** Längsta sidan på bilderna i inlägget. Skärmen är 1125 px bred; kamerafoton (6000 px) tappar Safari när inlägget blir bild. */
+const MAX_SIDE = 2000;
+
+/** Krymper en stor bild till MAX_SIDE och ger en lokal adress till den. */
+async function shrink(file: File): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  if (scale === 1) {
+    bitmap.close();
+    return URL.createObjectURL(file);
+  }
+  const c = document.createElement("canvas");
+  c.width = Math.round(bitmap.width * scale);
+  c.height = Math.round(bitmap.height * scale);
+  const ctx = c.getContext("2d")!;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(bitmap, 0, 0, c.width, c.height);
+  bitmap.close();
+  // JPG förblir JPG; PNG och WebP blir PNG så att genomskinlighet finns kvar.
+  const blob = await new Promise<Blob | null>((r) => c.toBlob(r, file.type === "image/jpeg" ? "image/jpeg" : "image/png", 0.92));
+  return URL.createObjectURL(blob ?? file);
+}
+
 /**
  * Sociala inlägg (Instagram, LinkedIn, TikTok) med kundens bild och text. Siffror
  * visas bara om man fyller i dem: ett case ska inte visa påhittade resultat.
@@ -38,7 +61,14 @@ export default function SocialPost({ platform, onUseInPhone, onError }: { platfo
   const post = useRef<HTMLDivElement>(null);
   const screen = useRef<HTMLDivElement>(null);
 
-  const urlsOf = (files: FileList | null) => Array.from(files ?? []).map((f) => URL.createObjectURL(f));
+  function pick(files: FileList | null, use: (urls: string[]) => void) {
+    Promise.all(Array.from(files ?? []).map(shrink))
+      .then(use)
+      .catch((e) => {
+        console.error("case social bild", e);
+        onError("Bilden gick inte att läsa. Använd PNG, JPG eller WebP.");
+      });
+  }
 
   function render(inScreen: boolean) {
     const common = { username: username || "kundnamn", userAvatar: avatar };
@@ -154,11 +184,11 @@ export default function SocialPost({ platform, onUseInPhone, onError }: { platfo
           </label>
           <label className="text-sm text-gray-700">
             {platform === "instagram" ? "Bilder (flera blir karusell)" : platform === "tiktok" ? "Bild (stående 9:16)" : "Bild"}
-            <input type="file" accept="image/png,image/jpeg,image/webp" multiple={platform === "instagram"} onChange={(e) => setMedia(urlsOf(e.target.files))} className="mt-1 block text-sm" />
+            <input type="file" accept="image/png,image/jpeg,image/webp" multiple={platform === "instagram"} onChange={(e) => pick(e.target.files, setMedia)} className="mt-1 block text-sm" />
           </label>
           <label className="text-sm text-gray-700">
             Profilbild (valfri)
-            <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => setAvatar(urlsOf(e.target.files)[0])} className="mt-1 block text-sm" />
+            <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => pick(e.target.files, (u) => setAvatar(u[0]))} className="mt-1 block text-sm" />
           </label>
           <label className="text-sm text-gray-700">
             Gilla-markeringar (tomt = visas inte)
