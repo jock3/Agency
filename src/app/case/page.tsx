@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import PageHeader from "@/components/PageHeader";
 import { drawMockup, findScreen, type Mockup } from "@/lib/case/mockup";
 import type { MockupTemplate } from "@/lib/case/templates";
+import SocialPost from "./SocialPost";
 
 const saveBlob = (blob: Blob, name: string) => {
   const a = document.createElement("a");
@@ -153,6 +154,16 @@ export default function CasePage() {
           <span className="block text-sm text-gray-600 mb-2">Fyller ytan utan att töjas och visas från toppen. Passar en skärmdump av en sajt eller ett tryckoriginal.</span>
           <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => e.target.files?.[0] && loadImage(e.target.files[0])} className="block text-sm" />
         </label>
+
+        <SocialPost
+          onError={setError}
+          onUseInPhone={(img) => {
+            const phone = templates.find((t) => t.id === "iphone-x");
+            if (!phone) return setError("iPhone-mallen saknas.");
+            setImage(img);
+            void pickTemplate(phone).then(() => canvas.current?.scrollIntoView({ behavior: "smooth" }));
+          }}
+        />
 
         {busy && (
           <p role="status" className="text-gray-700">
