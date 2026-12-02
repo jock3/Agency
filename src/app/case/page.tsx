@@ -14,6 +14,17 @@ const saveBlob = (blob: Blob, name: string) => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 
+/** Milou-färger för iPhone-mallens bakgrund. Ingen färg = fotots egen grå. */
+const TINTS: { label: string; color?: string }[] = [
+  { label: "Grå (original)" },
+  { label: "Ljusbeige", color: "#FFDED0" },
+  { label: "Persika", color: "#FFBFB6" },
+  { label: "Ljusröd", color: "#FF999C" },
+  { label: "Milou-röd", color: "#E60330" },
+  { label: "Lila", color: "#5B173C" },
+  { label: "Mörklila", color: "#35132B" },
+];
+
 /** Bild från en signerad adress, läsbar för canvas (annars går mockupen inte att spara). */
 const loadUrl = (src: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
@@ -33,6 +44,7 @@ export default function CasePage() {
   const [image, setImage] = useState<HTMLImageElement | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [tint, setTint] = useState<string | undefined>();
   const canvas = useRef<HTMLCanvasElement>(null);
   const social = PLATFORMS.find((p) => `social:${p.id}` === selected)?.id ?? null;
 
@@ -118,8 +130,9 @@ export default function CasePage() {
   }
 
   useEffect(() => {
-    if (canvas.current && mockup) drawMockup(canvas.current, mockup, image);
-  }, [mockup, image]);
+    // Färgen gäller bara iPhone-mallen, vars bakgrund annars är grå.
+    if (canvas.current && mockup) drawMockup(canvas.current, mockup, image, mockup.name === "iphone-x" ? tint : undefined);
+  }, [mockup, image, tint]);
 
   function download(type: "image/png" | "image/jpeg") {
     canvas.current?.toBlob(
@@ -215,6 +228,23 @@ export default function CasePage() {
                 Ladda ner JPG
               </button>
             </div>
+            {mockup.name === "iphone-x" && (
+              <fieldset className="flex flex-wrap items-center gap-2">
+                <legend className="text-sm text-gray-700 mb-2">Bakgrundsfärg</legend>
+                {TINTS.map((t) => (
+                  <button
+                    key={t.label}
+                    onClick={() => setTint(t.color)}
+                    aria-pressed={tint === t.color}
+                    title={t.label}
+                    className={`h-9 w-9 rounded-full border-2 ${tint === t.color ? "border-plum-dark ring-2 ring-plum-dark ring-offset-2" : "border-gray-300"}`}
+                    style={{ background: t.color ?? "#eaeaea" }}
+                  >
+                    <span className="sr-only">{t.label}</span>
+                  </button>
+                ))}
+              </fieldset>
+            )}
             <canvas ref={canvas} aria-label={`Förhandsvisning av ${mockup.name}`} className="w-full h-auto rounded-lg border border-gray-200 bg-white" />
           </section>
         )}

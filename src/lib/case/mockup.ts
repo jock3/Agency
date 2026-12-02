@@ -161,12 +161,21 @@ function keepInside(c: HTMLCanvasElement, shape: CanvasImageSource) {
   ctx.globalCompositeOperation = "source-over";
 }
 
-/** Ritar mockupen, med kundens bild i skärmen om den finns. Körs i webbläsaren. */
-export function drawMockup(target: HTMLCanvasElement, m: Mockup, image: HTMLImageElement | null) {
+/**
+ * Ritar mockupen, med kundens bild i skärmen om den finns. Körs i webbläsaren.
+ * tint färgar bakgrunden (multiply), så att skuggor och mönster i fotot finns kvar.
+ */
+export function drawMockup(target: HTMLCanvasElement, m: Mockup, image: HTMLImageElement | null, tint?: string) {
   target.width = m.width;
   target.height = m.height;
   const ctx = target.getContext("2d")!;
   ctx.drawImage(m.bg, 0, 0, m.width, m.height);
+  if (tint) {
+    ctx.globalCompositeOperation = "multiply";
+    ctx.fillStyle = tint;
+    ctx.fillRect(0, 0, m.width, m.height);
+    ctx.globalCompositeOperation = "source-over";
+  }
   if (!image) return;
   // Bilden ritas först på ett eget lager, klipps till skärmens form och blandas sedan in.
   const layer = document.createElement("canvas");

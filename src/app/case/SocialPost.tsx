@@ -88,7 +88,10 @@ export default function SocialPost({ platform, onUseInPhone, onError }: { platfo
     if (!node) return null;
     const { toBlob } = await import("html-to-image");
     // skipFonts: inläggen använder systemets typsnitt, och sidans webbtypsnitt behöver inte bäddas in.
-    return toBlob(node, { pixelRatio: PIXEL_RATIO, skipFonts: true });
+    const options = { pixelRatio: PIXEL_RATIO, skipFonts: true };
+    // Safari ritar inte bilderna i inlägget första gången, så första varvet kastas.
+    await toBlob(node, options);
+    return toBlob(node, options);
   }
 
   async function download() {
