@@ -1,4 +1,4 @@
 :HL["/milou-ui/_next/static/chunks/0ydiqxilyzepn.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"T7xJAbG8wYY1aZcZ41G89","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Sn_vrMqwk6FXN9FBAttDF","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

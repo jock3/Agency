@@ -21,6 +21,7 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: "/milou-ui", destination: "/milou-ui/index.html" },
+      { source: "/milou-ui/lab", destination: "/milou-ui/lab.html" },
       { source: "/milou-ui/c/:slug([a-z-]+)", destination: "/milou-ui/c/:slug.html" },
     ];
   },
