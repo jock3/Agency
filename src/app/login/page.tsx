@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import MilouLogo from "@/components/MilouLogo";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 const ERROR_MESSAGES: Record<string, string> = {
   INVALID_CREDENTIALS: "Fel namn eller PIN-kod.",
@@ -80,10 +83,10 @@ export default function LoginPage() {
 
           {mode === "login" ? (
             <div>
-              <label htmlFor="login-name" className="block text-sm font-bold text-gray-800 mb-1.5">
+              <Label htmlFor="login-name">
                 Namn
-              </label>
-              <input
+              </Label>
+              <Input
                 id="login-name"
                 type="text"
                 value={name}
@@ -91,16 +94,15 @@ export default function LoginPage() {
                 autoFocus
                 autoComplete="name"
                 required
-                className="w-full h-11 border border-gray-500 px-3 focus:outline-none focus:border-milou-500 focus:ring-2 focus:ring-milou-500"
               />
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="signup-first" className="block text-sm font-bold text-gray-800 mb-1.5">
+                <Label htmlFor="signup-first">
                   Förnamn
-                </label>
-                <input
+                </Label>
+                <Input
                   id="signup-first"
                   type="text"
                   value={firstName}
@@ -109,14 +111,13 @@ export default function LoginPage() {
                   autoComplete="given-name"
                   maxLength={40}
                   required
-                  className="w-full h-11 border border-gray-500 px-3 focus:outline-none focus:border-milou-500 focus:ring-2 focus:ring-milou-500"
                 />
               </div>
               <div>
-                <label htmlFor="signup-last" className="block text-sm font-bold text-gray-800 mb-1.5">
+                <Label htmlFor="signup-last">
                   Efternamn
-                </label>
-                <input
+                </Label>
+                <Input
                   id="signup-last"
                   type="text"
                   value={lastName}
@@ -124,17 +125,16 @@ export default function LoginPage() {
                   autoComplete="family-name"
                   maxLength={40}
                   required
-                  className="w-full h-11 border border-gray-500 px-3 focus:outline-none focus:border-milou-500 focus:ring-2 focus:ring-milou-500"
                 />
               </div>
             </div>
           )}
 
           <div>
-            <label htmlFor="login-pin" className="block text-sm font-bold text-gray-800 mb-1.5">
+            <Label htmlFor="login-pin">
               PIN-kod (6 siffror)
-            </label>
-            <input
+            </Label>
+            <Input
               id="login-pin"
               type="password"
               inputMode="numeric"
@@ -144,24 +144,24 @@ export default function LoginPage() {
               onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 6))}
               autoComplete={mode === "login" ? "current-password" : "new-password"}
               required
-              className="w-full h-11 border border-gray-500 px-3 tracking-[0.3em] focus:outline-none focus:border-milou-500 focus:ring-2 focus:ring-milou-500"
+              className="tracking-[0.3em]"
             />
           </div>
 
-          <button type="submit" disabled={submitting} className="milou-btn milou-btn-red w-full mt-1">
+          <Button type="submit" disabled={submitting} className="w-full mt-1">
             {submitting ? "Skickar..." : mode === "login" ? "Logga in" : "Skapa konto"}
-          </button>
+          </Button>
 
-          <button
+          <Button
             type="button"
+            variant="link"
             onClick={() => {
               setMode(mode === "login" ? "signup" : "login");
               setError(null);
             }}
-            className="text-sm text-gray-700 underline underline-offset-4 hover:text-milou-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-milou-500"
           >
             {mode === "login" ? "Inget konto? Skapa ett" : "Har du redan ett konto? Logga in"}
-          </button>
+          </Button>
         </form>
       </div>
     </div>

@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RefreshCw } from "lucide-react";
+import { pointerWithin } from "@dnd-kit/core";
+import { KanbanBoard, KanbanCard, KanbanCards, KanbanProvider, type DragEndEvent } from "@/components/kibo-ui/kanban";
 import { STATUSES, type Card, type StatusKey } from "@/lib/kanban/cards";
 
 const PRIO_ORDER: Record<Card["prio"], number> = { hog: 0, medel: 1, lag: 2 };
@@ -45,7 +47,6 @@ export default function Board() {
     });
   }
   const [dragId, setDragId] = useState<string | null>(null);
-  const [over, setOver] = useState<StatusKey | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [tab, setTab] = useState<StatusKey>("todo");
   const [undo, setUndo] = useState<Undo | null>(null);
@@ -103,6 +104,14 @@ export default function Board() {
       setUndo(null);
       setError(`”${card.title}” flyttades inte. Vaultet svarade inte, försök igen.`);
     }
+  }
+
+  function dragEnd({ active, over }: DragEndEvent) {
+    setDragId(null);
+    if (!over) return;
+    // Släppt på en kolumn eller på ett kort i en kolumn.
+    const status = STATUSES.find((s) => s.key === over.id)?.key ?? cards?.find((c) => c.id === over.id)?.status;
+    if (status) move(String(active.id), status);
   }
 
   if (error && !cards)
@@ -176,98 +185,83 @@ export default function Board() {
         ))}
       </div>
 
-      <div className={`grid gap-5 ${showDone ? "lg:grid-cols-[repeat(5,minmax(0,1fr))]" : "lg:grid-cols-[repeat(4,minmax(0,1fr))]"}`}>
-        {columns.map((col) => {
+      <KanbanProvider
+        columns={columns.map((c) => ({ id: c.key, name: c.label }))}
+        data={columns.flatMap((col) => col.items.map((c) => ({ ...c, name: c.title, column: col.key as string })))}
+        collisionDetection={pointerWithin}
+        onDragStart={({ active }) => setDragId(String(active.id))}
+        onDragEnd={dragEnd}
+        onDragCancel={() => setDragId(null)}
+        className={`h-auto grid-flow-row auto-cols-auto gap-5 ${showDone ? "lg:grid-cols-[repeat(5,minmax(0,1fr))]" : "lg:grid-cols-[repeat(4,minmax(0,1fr))]"}`}
+      >
+        {(column) => {
+          const col = columns.find((c) => c.key === column.id)!;
           const focus = col.key === FOCUS;
           return (
-            <section
-              key={col.key}
-              aria-labelledby={`h-${col.key}`}
-              onDragOver={(e) => {
-                e.preventDefault();
-                setOver(col.key);
-              }}
-              onDragLeave={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget as Node)) setOver((o) => (o === col.key ? null : o));
-              }}
-              onDrop={() => {
-                setOver(null);
-                if (dragId) move(dragId, col.key);
-                setDragId(null);
-              }}
-              className={`${activeTab === col.key ? "flex" : "hidden"} lg:flex flex-col min-w-0 ${
-                over === col.key ? "outline outline-2 outline-dashed outline-gray-900 outline-offset-4" : ""
-              }`}
-            >
-              <h2 id={`h-${col.key}`} className="max-lg:sr-only flex items-baseline justify-between gap-2 pb-2 border-b-2 border-gray-900">
-                <span className="font-display font-extrabold text-lg">{col.label}</span>
-                <span className="font-display font-extrabold text-lg tabular-nums text-gray-600">{col.items.length}</span>
-              </h2>
-              <ul
-                className={`flex-1 space-y-2 py-3 lg:max-h-[calc(100vh-17rem)] lg:overflow-y-auto overscroll-contain transition-colors ${
-                  focus ? "px-3 bg-peach/40" : "lg:pr-1"
-                } ${over === col.key ? "bg-peach/30" : ""}`}
-              >
-                {col.items.length === 0 && (
-                  <li className="py-6 text-sm text-gray-600">{dragId ? "Släpp här" : "Inga kort här"}</li>
-                )}
-                {col.items.map((c) => {
-                  const expanded = open === c.id;
-                  return (
-                    <li
-                      key={c.id}
-                      draggable
-                      onDragStart={(e) => {
-                        e.dataTransfer.effectAllowed = "move";
-                        setDragId(c.id);
-                      }}
-                      onDragEnd={() => setDragId(null)}
-                      className={`group bg-white border border-gray-200 hover:border-gray-900 focus-within:border-gray-900 cursor-grab active:cursor-grabbing transition-[border-color,opacity] ${
-                        dragId === c.id ? "opacity-40" : ""
-                      }`}
-                    >
-                      <button
-                        onClick={() => setOpen(expanded ? null : c.id)}
-                        aria-expanded={expanded}
-                        className="block w-full text-left p-3 pb-2 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-milou-500"
-                      >
-                        <span className="block text-[15px] font-bold leading-snug text-gray-900 [overflow-wrap:anywhere]">{c.title}</span>
-                        <span className="mt-2 flex items-center justify-between gap-2 text-[13px]">
-                          <span className="text-gray-600 truncate">{project === "alla" ? c.project : ""}</span>
-                          <span className={`shrink-0 whitespace-nowrap ${c.prio === "hog" ? "font-bold text-milou-600" : "text-gray-600"}`}>{PRIO_LABEL[c.prio]}</span>
-                        </span>
-                      </button>
-                      {expanded && (
-                        <div className="px-3 pb-2 text-sm text-gray-700 whitespace-pre-line [overflow-wrap:anywhere]">
-                          {c.body || "Ingen beskrivning i kortet."}
-                          {c.created && <p className="mt-2 text-[13px] text-gray-600">Skapat {c.created}</p>}
-                        </div>
-                      )}
-                      <div className={`px-3 pb-3 ${expanded ? "" : "lg:sr-only lg:group-hover:not-sr-only lg:group-focus-within:not-sr-only"}`}>
-                        <label className="sr-only" htmlFor={`m-${c.id}`}>
-                          Flytta ”{c.title}”
-                        </label>
-                        <select
-                          id={`m-${c.id}`}
-                          value={c.status}
-                          onChange={(e) => move(c.id, e.target.value as StatusKey)}
-                          className="w-full h-9 px-2 text-[13px] border border-gray-300 bg-white text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-milou-500"
+            <KanbanBoard key={col.key} id={col.key} className={`${activeTab === col.key ? "flex" : "hidden"} lg:flex`}>
+              <section aria-labelledby={`h-${col.key}`} className="flex flex-1 flex-col min-w-0">
+                <h2 id={`h-${col.key}`} className="max-lg:sr-only flex items-baseline justify-between gap-2 pb-2 border-b-2 border-gray-900">
+                  <span className="font-display font-extrabold text-lg">{col.label}</span>
+                  <span className="font-display font-extrabold text-lg tabular-nums text-gray-600">{col.items.length}</span>
+                </h2>
+                <div className={`flex-1 py-3 lg:max-h-[calc(100vh-17rem)] lg:overflow-y-auto overscroll-contain ${focus ? "px-3 bg-peach/40" : "lg:pr-1"}`}>
+                  {col.items.length === 0 && <p className="py-6 text-sm text-gray-600">{dragId ? "Släpp här" : "Inga kort här"}</p>}
+                  <KanbanCards id={col.key}>
+                    {(item) => {
+                      const c = col.items.find((x) => x.id === item.id) ?? cards.find((x) => x.id === item.id)!;
+                      const expanded = open === c.id;
+                      return (
+                        <KanbanCard
+                          key={c.id}
+                          id={c.id}
+                          name={c.title}
+                          column={col.key}
+                          className="group bg-white border border-gray-200 hover:border-gray-900 focus-within:border-gray-900"
                         >
-                          {STATUSES.map((s) => (
-                            <option key={s.key} value={s.key}>
-                              {s.key === c.status ? `I ${s.label.toLowerCase()}` : `Flytta till ${s.label.toLowerCase()}`}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
+                          <button
+                            onClick={() => setOpen(expanded ? null : c.id)}
+                            aria-expanded={expanded}
+                            className="block w-full text-left p-3 pb-2 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-milou-500"
+                          >
+                            <span className="block text-[15px] font-bold leading-snug text-gray-900 [overflow-wrap:anywhere]">{c.title}</span>
+                            <span className="mt-2 flex items-center justify-between gap-2 text-[13px]">
+                              <span className="text-gray-600 truncate">{project === "alla" ? c.project : ""}</span>
+                              <span className={`shrink-0 whitespace-nowrap ${c.prio === "hog" ? "font-bold text-milou-600" : "text-gray-600"}`}>{PRIO_LABEL[c.prio]}</span>
+                            </span>
+                          </button>
+                          {expanded && (
+                            <div className="px-3 pb-2 text-sm text-gray-700 whitespace-pre-line [overflow-wrap:anywhere]">
+                              {c.body || "Ingen beskrivning i kortet."}
+                              {c.created && <p className="mt-2 text-[13px] text-gray-600">Skapat {c.created}</p>}
+                            </div>
+                          )}
+                          <div className={`px-3 pb-3 ${expanded ? "" : "lg:sr-only lg:group-hover:not-sr-only lg:group-focus-within:not-sr-only"}`}>
+                            <label className="sr-only" htmlFor={`m-${c.id}`}>
+                              Flytta ”{c.title}”
+                            </label>
+                            <select
+                              id={`m-${c.id}`}
+                              value={c.status}
+                              onChange={(e) => move(c.id, e.target.value as StatusKey)}
+                              className="w-full h-9 px-2 text-[13px] border border-gray-300 bg-white text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-milou-500"
+                            >
+                              {STATUSES.map((s) => (
+                                <option key={s.key} value={s.key}>
+                                  {s.key === c.status ? `I ${s.label.toLowerCase()}` : `Flytta till ${s.label.toLowerCase()}`}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                        </KanbanCard>
+                      );
+                    }}
+                  </KanbanCards>
+                </div>
+              </section>
+            </KanbanBoard>
           );
-        })}
-      </div>
+        }}
+      </KanbanProvider>
 
       <div aria-live="polite" className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[min(560px,calc(100vw-2rem))]">
         {undo && (
