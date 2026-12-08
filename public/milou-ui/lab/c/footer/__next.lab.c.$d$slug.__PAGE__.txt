@@ -1,0 +1,84 @@
+1:"$Sreact.fragment"
+2:"/milou-ui/_next/static/chunks/2qndm2ktnh4t9.js"
+3:"/milou-ui/_next/static/chunks/33_tznhte01o9.js"
+4:I[49409,["$2","$3"],"Nav"]
+5:I[39756,["$2","$3"],"default"]
+6:I[37457,["$2","$3"],"default"]
+11:"/milou-ui/_next/static/chunks/22hmlyc9yjwrv.js"
+12:"/milou-ui/_next/static/chunks/32ioah_9ulum4.js"
+13:"/milou-ui/_next/static/chunks/2anop03q9juwu.js"
+14:I[22016,["$2","$3","$11","$12","$13"],""]
+15:I[77572,["$2","$3","$11","$12","$13"],"Tabs"]
+16:I[77572,["$2","$3","$11","$12","$13"],"TabsList"]
+17:I[77572,["$2","$3","$11","$12","$13"],"TabsTrigger"]
+18:I[77572,["$2","$3","$11","$12","$13"],"TabsContent"]
+24:"ViewportBoundary"
+25:I[97367,["$2","$3"],"$24"]
+26:"MetadataBoundary"
+27:I[97367,["$2","$3"],"$26"]
+28:"$Sreact.suspense"
+29:I[27201,["$2","$3"],"IconMark"]
+:HL["/milou-ui/_next/static/chunks/0ydiqxilyzepn.css","style"]
+8:X
+b:X
+b:C
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"labx","data-slug":"footer","children":[["$","nav",null,{"className":"top","aria-label":"Lab","children":[["$","$L14",null,{"href":"/lab#bibliotek","className":"focus-ring","children":"Alla komponenter"}],["$","$L14",null,{"href":"/c/footer","className":"focus-ring","children":"Nuvarande version"}]]}],["$","header",null,{"className":"head","children":[["$","p",null,{"className":"group","children":"Milou"}],["$","h1",null,{"children":"Sidfot"}],["$","p",null,{"className":"lead","children":"Mörk sidfot med kontaktuppgifter och länkar."}]]}],["$","div",null,{"className":"body","children":[[["$","section","footer-Sidfot",{"children":[["$","h2",null,{"children":"Sidfot"}],["$","$L15",null,{"defaultValue":"preview","children":[["$","$L16",null,{"aria-label":"Visning av Sidfot","children":[["$","$L17",null,{"value":"preview","children":"Förhandsvisning"}],["$","$L17",null,{"value":"code","children":"Kod"}]]}],["$","$L18",null,{"value":"preview","className":"labx-stage","children":["$","footer",null,{"className":"w-full bg-night px-6 py-16 break-words text-card lg:px-8","children":["$","div",null,{"className":"mx-auto grid max-w-[1112px] gap-10 sm:grid-cols-[2fr_1fr_1fr]","children":[["$","div",null,{"className":"min-w-0","children":[["$","span",null,{"aria-hidden":true,"className":"mb-4 block size-12 bg-primary"}],["$","p",null,{"className":"font-display font-extrabold uppercase","children":"Milou Communication AB"}],["$","address",null,{"className":"mt-3 flex flex-col items-start gap-1 not-italic","children":[["$","span",null,{"children":["En del av ",["$","a",null,{"className":"focus-ring font-bold underline","href":"https://www.softhouse.se","children":"Softhouse"}]]}],["$","span",null,{"children":["Telefon: ",["$","a",null,{"className":"focus-ring underline","href":"tel:+46455616171","children":"+46 455 616171"}]]}],["$","span",null,{"children":["Generellt: ",["$","a",null,{"className":"focus-ring underline","href":"mailto:hello@milou.se","children":"hello@milou.se"}]]}],["$","span",null,{"children":["Support: ",["$","a",null,{"className":"focus-ring underline","href":"mailto:support@milou.se","children":"support@milou.se"}]]}],["$","span",null,{"children":"Org.nr: 556645-1463"}]]}]]}],"$L19","$L1a"]}]}]}],"$L1b"]}]]}]],"$L1c","$L1d"]}]]}],["$L1e","$L1f","$L20","$L21"],"$L22"]}],"p":"$@23","v":null,"s":"$8"}}]]
+e:[["children",{"s":{"n":"slug","t":"d","k":"footer","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@f","v":"$b","s":"$8"},"c":"$Q10"}]]
+c:[["children",{"s":"c","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$b","s":"$8"},"c":"$Qe"}]]
+9:[["children",{"s":"lab","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/milou-ui/_next/static/chunks/0ydiqxilyzepn.css","precedence":"next"}],["$","script","script-0",{"src":"/milou-ui/_next/static/chunks/2qndm2ktnh4t9.js","async":true}],["$","script","script-1",{"src":"/milou-ui/_next/static/chunks/33_tznhte01o9.js","async":true}]],["$","html",null,{"lang":"sv","className":"_7RYQGW_variable","children":["$","body",null,{"children":[["$","a",null,{"href":"#innehall","className":"sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-3","children":"Hoppa till innehållet"}],["$","div",null,{"className":"lg:flex","children":[["$","$L4",null,{}],["$","main",null,{"id":"innehall","className":"min-w-0 flex-1","children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L25",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L27",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$28",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"MilouUI Lab"}],["$","meta","1",{"name":"description","content":"Milous komponentbibliotek"}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"icon","href":"/milou-ui/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L29","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@2a","v":null,"s":"$8"}},"u":"$@2b","b":"2Bslmk78cnzdxibBVkyN6"}
+2c:I[11648,["$2","$3","$11","$12","$13"],"Code"]
+2e:I[97367,["$2","$3"],"OutletBoundary"]
+:HL["/milou-ui/_next/static/chunks/40zd9s77w4l9u.css","style"]
+19:["$","nav",null,{"aria-label":"Sidfot","className":"min-w-0 text-beige","children":["$","ul",null,{"className":"flex flex-col gap-2","children":[["$","li","Creative & Digital",{"children":["$","a",null,{"href":"https://milou.se/creative-digital/","className":"focus-ring inline-block py-1 font-bold underline underline-offset-4 hover:no-underline focus-visible:outline-peach","children":"Creative & Digital"}]}],["$","li","Marketing Partner",{"children":["$","a",null,{"href":"https://milou.se/marketing-partner/","className":"focus-ring inline-block py-1 font-bold underline underline-offset-4 hover:no-underline focus-visible:outline-peach","children":"Marketing Partner"}]}],["$","li","AI Solutions",{"children":["$","a",null,{"href":"https://milou.se/ai-solutions/","className":"focus-ring inline-block py-1 font-bold underline underline-offset-4 hover:no-underline focus-visible:outline-peach","children":"AI Solutions"}]}],["$","li","Våra case",{"children":["$","a",null,{"href":"https://milou.se/vara-case/","className":"focus-ring inline-block py-1 font-bold underline underline-offset-4 hover:no-underline focus-visible:outline-peach","children":"Våra case"}]}],["$","li","Nyheter",{"children":["$","a",null,{"href":"https://milou.se/nyheter/","className":"focus-ring inline-block py-1 font-bold underline underline-offset-4 hover:no-underline focus-visible:outline-peach","children":"Nyheter"}]}],["$","li","Vilka vi är",{"children":["$","a",null,{"href":"https://milou.se/vilka-vi-ar/","className":"focus-ring inline-block py-1 font-bold underline underline-offset-4 hover:no-underline focus-visible:outline-peach","children":"Vilka vi är"}]}],["$","li","Vår filosofi",{"children":["$","a",null,{"href":"https://milou.se/filosofi/","className":"focus-ring inline-block py-1 font-bold underline underline-offset-4 hover:no-underline focus-visible:outline-peach","children":"Vår filosofi"}]}],["$","li","Våra kontor",{"children":["$","a",null,{"href":"https://milou.se/vara-kontor/","className":"focus-ring inline-block py-1 font-bold underline underline-offset-4 hover:no-underline focus-visible:outline-peach","children":"Våra kontor"}]}],["$","li","Om kakor",{"children":["$","a",null,{"href":"https://milou.se/om-kakor/","className":"focus-ring inline-block py-1 font-bold underline underline-offset-4 hover:no-underline focus-visible:outline-peach","children":"Om kakor"}]}]]}]}]
+1a:["$","div",null,{"className":"min-w-0","children":["$","ul",null,{"className":"flex flex-col gap-2","children":[["$","li","Facebook",{"children":["$","a",null,{"href":"https://www.facebook.com/miloucommunication","className":"focus-ring inline-block py-1 font-bold underline underline-offset-4 hover:no-underline focus-visible:outline-peach","children":"Facebook"}]}],["$","li","Instagram",{"children":["$","a",null,{"href":"https://www.instagram.com/miloucommunication/","className":"focus-ring inline-block py-1 font-bold underline underline-offset-4 hover:no-underline focus-visible:outline-peach","children":"Instagram"}]}],["$","li","LinkedIn",{"children":["$","a",null,{"href":"https://www.linkedin.com/company/milou-communication-ab","className":"focus-ring inline-block py-1 font-bold underline underline-offset-4 hover:no-underline focus-visible:outline-peach","children":"LinkedIn"}]}],["$","li","Jobba hos oss",{"children":["$","a",null,{"href":"https://jobb.milou.se/#jobs","className":"focus-ring inline-block py-1 font-bold underline underline-offset-4 hover:no-underline focus-visible:outline-peach","children":"Jobba hos oss"}]}]]}]}]
+2d:T669,import { Footer } from "@/components/ui/footer";
+
+export function Demo1() {
+  const m = "https://milou.se";
+  return (
+    <Footer
+      company="Milou Communication AB"
+      links={[
+        { label: "Creative & Digital", href: `${m}/creative-digital/` },
+        { label: "Marketing Partner", href: `${m}/marketing-partner/` },
+        { label: "AI Solutions", href: `${m}/ai-solutions/` },
+        { label: "Våra case", href: `${m}/vara-case/` },
+        { label: "Nyheter", href: `${m}/nyheter/` },
+        { label: "Vilka vi är", href: `${m}/vilka-vi-ar/` },
+        { label: "Vår filosofi", href: `${m}/filosofi/` },
+        { label: "Våra kontor", href: `${m}/vara-kontor/` },
+        { label: "Om kakor", href: `${m}/om-kakor/` },
+      ]}
+      social={[
+        { label: "Facebook", href: "https://www.facebook.com/miloucommunication" },
+        { label: "Instagram", href: "https://www.instagram.com/miloucommunication/" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/company/milou-communication-ab" },
+        { label: "Jobba hos oss", href: "https://jobb.milou.se/#jobs" },
+      ]}
+    >
+      <span>En del av <a className="focus-ring font-bold underline" href="https://www.softhouse.se">Softhouse</a></span>
+      <span>Telefon: <a className="focus-ring underline" href="tel:+46455616171">+46 455 616171</a></span>
+      <span>Generellt: <a className="focus-ring underline" href="mailto:hello@milou.se">hello@milou.se</a></span>
+      <span>Support: <a className="focus-ring underline" href="mailto:support@milou.se">support@milou.se</a></span>
+      <span>Org.nr: 556645-1463</span>
+    </Footer>
+  );
+}1b:["$","$L18",null,{"value":"code","className":"mt-4","children":["$","$L2c",null,{"label":"koden för Sidfot","code":"$2d"}]}]
+1c:["$","section",null,{"children":[["$","h2",null,{"children":"Hämta till din app"}],["$","div",null,{"className":"space-y-2","children":[[["$","$L2c","lab-theme",{"label":"kommandot för lab-theme","code":"npx shadcn@latest add http://localhost:4100/r/lab-theme.json"}],["$","$L2c","footer",{"label":"kommandot för footer","code":"npx shadcn@latest add http://localhost:4100/r/footer.json"}]],["$","$L2c",null,{"label":"klassen som slår på temat","code":"<body className=\"labx\">"}]]}]]}]
+1d:["$","nav",null,{"aria-label":"Bläddra","className":"pager","children":[["$","$L14",null,{"className":"focus-ring","href":"/lab/c/stamp","children":["Förra: ","Rund stämpel"]}],["$","$L14",null,{"className":"focus-ring","href":"/lab/c/ad-preview","children":["Nästa: ","Annonsförhandsvisning"]}]]}]
+1e:["$","link","0",{"rel":"stylesheet","href":"/milou-ui/_next/static/chunks/40zd9s77w4l9u.css","precedence":"next"}]
+1f:["$","script","script-0",{"src":"/milou-ui/_next/static/chunks/22hmlyc9yjwrv.js","async":true}]
+20:["$","script","script-1",{"src":"/milou-ui/_next/static/chunks/32ioah_9ulum4.js","async":true}]
+21:["$","script","script-2",{"src":"/milou-ui/_next/static/chunks/2anop03q9juwu.js","async":true}]
+22:["$","$L2e",null,{"children":["$","$28",null,{"name":"Next.MetadataOutlet","children":"$@2f"}]}]
+8:300
+2f:null
+2b:true
+8:C
+f:"$undefined"
+d:"$undefined"
+a:"$undefined"
+7:"$undefined"
+2a:"$undefined"
+23:"$undefined"
