@@ -16,6 +16,14 @@ const nextConfig = {
       { source: "/kampanj", destination: "https://mediaplan.milou.se/mediaplan", permanent: false },
     ];
   },
+  // MilouUI är statiska filer i public/milou-ui (byggs i milou-ui-repot med
+  // scripts/export-agency.sh). Proxyn kräver inloggning även för dem.
+  async rewrites() {
+    return [
+      { source: "/milou-ui", destination: "/milou-ui/index.html" },
+      { source: "/milou-ui/c/:slug([a-z-]+)", destination: "/milou-ui/c/:slug.html" },
+    ];
+  },
   async headers() {
     return [
       {

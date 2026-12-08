@@ -1,0 +1,127 @@
+1:"$Sreact.fragment"
+2:"/milou-ui/_next/static/chunks/1bag3ex81-l0e.js"
+3:"/milou-ui/_next/static/chunks/2qndm2ktnh4t9.js"
+4:I[49409,["$2","$3"],"Nav"]
+5:I[39756,["$2","$3"],"default"]
+6:I[37457,["$2","$3"],"default"]
+c:I[97367,["$2","$3"],"OutletBoundary"]
+d:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2","$3"],"$f"]
+12:"MetadataBoundary"
+13:I[97367,["$2","$3"],"$12"]
+15:I[68027,["$2","$3"],"default",1]
+:HL["/milou-ui/_next/static/chunks/1_xd3q88ij3sd.css","style"]
+:HL["/milou-ui/_next/static/media/7bec371fc0504c44-s.p.3b1z6aukjqr2h.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+8:X
+a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb",[["$","script","script-0",{"src":"/milou-ui/_next/static/chunks/2t75__8_3yneu.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/milou-ui/_next/static/chunks/08olewtf2m9fd.js","async":true,"nonce":"$undefined"}]],["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
+9:[["children",{"s":{"n":"slug","t":"d","k":"accordion","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$8"},"c":"$Qa"}]]
+7:[["children",{"s":"c","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$8"},"c":"$Q9"}]]
+0:{"P":null,"c":["","c","accordion"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/milou-ui/_next/static/chunks/1_xd3q88ij3sd.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/milou-ui/_next/static/chunks/1bag3ex81-l0e.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/milou-ui/_next/static/chunks/2qndm2ktnh4t9.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"sv","className":"_7RYQGW_variable","children":["$","body",null,{"children":[["$","a",null,{"href":"#innehall","className":"sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-3","children":"Hoppa till innehållet"}],["$","div",null,{"className":"lg:flex","children":[["$","$L4",null,{}],["$","main",null,{"id":"innehall","className":"min-w-0 flex-1","children":["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[["$","link","0",{"rel":"stylesheet","href":"/milou-ui/_next/static/chunks/1_xd3q88ij3sd.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"_MrcR9S3KDnjyA2J_vJHu"}
+16:"/milou-ui/_next/static/chunks/2t75__8_3yneu.js"
+17:"/milou-ui/_next/static/chunks/08olewtf2m9fd.js"
+18:I[77572,["$2","$3","$16","$17"],"Tabs"]
+19:I[77572,["$2","$3","$16","$17"],"TabsList"]
+1a:I[77572,["$2","$3","$16","$17"],"TabsTrigger"]
+1b:I[77572,["$2","$3","$16","$17"],"TabsContent"]
+1c:I[6512,["$2","$3","$16","$17"],"Demo1"]
+1d:I[11648,["$2","$3","$16","$17"],"Code"]
+1f:I[6512,["$2","$3","$16","$17"],"Demo2"]
+8:C
+1e:T4a1,import { Accordion, AccordionContent, AccordionItem, AccordionSection, AccordionTrigger } from "@/components/ui/accordion";
+
+export function Demo1() {
+  return (
+    <div className="w-full bg-card md:p-6">
+      <AccordionSection
+        title="Vanliga frågor"
+        intro={<p>Hittar du inte svaret du letar efter? <a href="#kontakt">Kontakta oss direkt</a>.</p>}
+      >
+        <Accordion type="single" collapsible defaultValue="a">
+          <AccordionItem value="a">
+            <AccordionTrigger>Hur lång tid tar en kampanj att starta?</AccordionTrigger>
+            <AccordionContent>Exempelsvar. Byt mot er egen text.</AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="b">
+            <AccordionTrigger>Vem godkänner materialet?</AccordionTrigger>
+            <AccordionContent>Exempelsvar. Byt mot er egen text.</AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="c">
+            <AccordionTrigger>Binder vi oss till något?</AccordionTrigger>
+            <AccordionContent>Exempelsvar. Byt mot er egen text.</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </AccordionSection>
+    </div>
+  );
+}b:[["$","header",null,{"className":"bg-night px-6 py-10 text-card md:px-8","children":["$","div",null,{"className":"mx-auto flex max-w-[1112px] flex-wrap items-end justify-between gap-6","children":[["$","div",null,{"className":"min-w-0","children":[["$","p",null,{"className":"kicker text-peach","children":"Navigering och lager"}],["$","h1",null,{"className":"display mt-3 break-words","children":"Accordion"}],["$","p",null,{"className":"mt-3 max-w-[60ch] text-card/90","children":"Rubriker som fälls ut, för frågor och svar."}]]}],"$undefined"]}]}],["$","div",null,{"className":"mx-auto max-w-[1112px] space-y-10 px-6 py-10 md:px-8","children":[[["$","section","Frågesektion, som på milou.se",{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Frågesektion, som på milou.se"}],["$","$L18",null,{"defaultValue":"preview","children":[["$","$L19",null,{"aria-label":"Visning av Frågesektion, som på milou.se","children":[["$","$L1a",null,{"value":"preview","children":"Förhandsvisning"}],["$","$L1a",null,{"value":"code","children":"Kod"}]]}],["$","$L1b",null,{"value":"preview","className":"flex min-h-48 items-center justify-center border border-t-0 border-border p-6","children":["$","$L1c",null,{}]}],["$","$L1b",null,{"value":"code","children":["$","$L1d",null,{"label":"koden för Frågesektion, som på milou.se","code":"$1e"}]}]]}]]}],["$","section","Bara listan, flera öppna",{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Bara listan, flera öppna"}],["$","$L18",null,{"defaultValue":"preview","children":[["$","$L19",null,{"aria-label":"Visning av Bara listan, flera öppna","children":[["$","$L1a",null,{"value":"preview","children":"Förhandsvisning"}],["$","$L1a",null,{"value":"code","children":"Kod"}]]}],["$","$L1b",null,{"value":"preview","className":"flex min-h-48 items-center justify-center border border-t-0 border-border p-6","children":["$","$L1f",null,{}]}],["$","$L1b",null,{"value":"code","children":["$","$L1d",null,{"label":"koden för Bara listan, flera öppna","code":"import { Accordion, AccordionContent, AccordionItem, AccordionSection, AccordionTrigger } from \"@/components/ui/accordion\";\n\nexport function Demo2() {\n  return (\n    <Accordion type=\"multiple\" className=\"w-full max-w-2xl\">\n      {[\"Strategi\", \"Produktion\"].map((t) => (\n        <AccordionItem key={t} value={t}>\n          <AccordionTrigger>{t}</AccordionTrigger>\n          <AccordionContent>Beskriv tjänsten här.</AccordionContent>\n        </AccordionItem>\n      ))}\n    </Accordion>\n  );\n}"}]}]]}]]}]],["$","section",null,{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Hämta till din app"}],["$","div",null,{"className":"space-y-2","children":["$L20"]}]]}],"$L21","$L22"]}]]
+24:I[22016,["$2","$3","$16","$17"],""]
+20:["$","$L1d","accordion",{"label":"kommandot för accordion","code":"npx shadcn@latest add http://localhost:4100/r/accordion.json"}]
+23:T8e2,"use client";
+
+import * as React from "react";
+import { Accordion as Primitive } from "radix-ui";
+import { Plus } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const Accordion = Primitive.Root;
+
+function AccordionItem({ className, ...props }: React.ComponentProps<typeof Primitive.Item>) {
+  return <Primitive.Item className={cn("-mt-px border-y border-input", className)} {...props} />;
+}
+
+function AccordionTrigger({ className, children, ...props }: React.ComponentProps<typeof Primitive.Trigger>) {
+  return (
+    <Primitive.Header>
+      <Primitive.Trigger
+        className={cn(
+          "group flex w-full items-start justify-between gap-6 px-4 py-6 text-left font-display text-xl leading-[1.15] font-bold break-words focus-visible:outline-2 focus-visible:outline-ring sm:text-[1.75rem]",
+          className
+        )}
+        {...props}
+      >
+        {children}
+        <Plus aria-hidden strokeWidth={1.5} className="size-6 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-45 motion-reduce:transition-none" />
+      </Primitive.Trigger>
+    </Primitive.Header>
+  );
+}
+
+function AccordionContent({ className, children, ...props }: React.ComponentProps<typeof Primitive.Content>) {
+  return (
+    <Primitive.Content {...props}>
+      <div className={cn("max-w-[46rem] px-4 pb-6", className)}>{children}</div>
+    </Primitive.Content>
+  );
+}
+
+/** Hela frågesektionen som på milou.se: grå panel, rubrik till vänster, frågor till höger. */
+function AccordionSection({
+  title,
+  intro,
+  children,
+  className,
+}: {
+  title: string;
+  intro?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn("flex w-full flex-col items-start gap-8 bg-background p-8 md:p-10 lg:flex-row lg:gap-12", className)}>
+      <div className="flex shrink-0 flex-col gap-8 lg:w-[380px]">
+        <h2 className="text-[2.5rem] leading-[1.2] font-extrabold text-balance">{title}</h2>
+        {intro && <div className="text-lg leading-normal [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-2">{intro}</div>}
+      </div>
+      <div className="w-full min-w-0 flex-1">{children}</div>
+    </div>
+  );
+}
+
+export { Accordion, AccordionItem, AccordionTrigger, AccordionContent, AccordionSection };
+21:["$","section",null,{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Komponentens kod"}],["$","div",null,{"className":"space-y-2","children":[["$","$L1d","accordion",{"label":"accordion.tsx","code":"$23"}]]}]]}]
+22:["$","nav",null,{"aria-label":"Bläddra","className":"flex justify-between border-t border-border pt-4 font-display font-bold","children":[["$","$L24",null,{"className":"focus-ring","href":"/c/table","children":["Förra: ","Table"]}],["$","$L24",null,{"className":"focus-ring","href":"/c/tabs","children":["Nästa: ","Tabs"]}]]}]
+11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+25:I[27201,["$2","$3"],"IconMark"]
+e:null
+14:[["$","title","0",{"children":"MilouUI"}],["$","meta","1",{"name":"description","content":"Milous komponentbibliotek"}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"icon","href":"/milou-ui/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L25","4",{}]]

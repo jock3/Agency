@@ -1,0 +1,6 @@
+:HL["/milou-ui/_next/static/chunks/1_xd3q88ij3sd.css","style"]
+:HL["/milou-ui/_next/static/media/7bec371fc0504c44-s.p.3b1z6aukjqr2h.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"dialog","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"c","h":262240,"c":"$Q2"}]]
+0:{"b":"_MrcR9S3KDnjyA2J_vJHu","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

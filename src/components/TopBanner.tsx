@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Lightbulb, Library, LogOut, SlidersHorizontal } from "lucide-react";
+import { Blocks, Lightbulb, Library, LogOut, SlidersHorizontal } from "lucide-react";
 import type { AppUser } from "@/lib/types";
 import MilouLogo from "./MilouLogo";
 import { HIDDEN_TOOLS_EVENT } from "@/lib/access/tools";
@@ -96,6 +96,18 @@ export default function TopBanner() {
           <Library className="w-4 h-4" aria-hidden />
           <span className="hidden 2xl:inline">Resurser</span>
         </Link>
+      )}
+      {user && (
+        // Vanlig länk: MilouUI är statiska filer, inte en sida i appen.
+        <a
+          href="/milou-ui"
+          aria-label="MilouUI"
+          title="MilouUI"
+          className="shrink-0 h-8 px-2.5 flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-peach"
+        >
+          <Blocks className="w-4 h-4" aria-hidden />
+          <span className="hidden 2xl:inline">MilouUI</span>
+        </a>
       )}
       {user && (
         <Link
