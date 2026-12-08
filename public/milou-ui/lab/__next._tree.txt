@@ -1,6 +1,6 @@
 :HL["/milou-ui/_next/static/chunks/0ydiqxilyzepn.css","style"]
 :HL["/milou-ui/_next/static/media/7bec371fc0504c44-s.p.3b1z6aukjqr2h.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/milou-ui/_next/static/chunks/21h-u1tlgwu73.css","style"]
+:HL["/milou-ui/_next/static/chunks/0mrugkj-l8-s5.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"lab","h":96,"c":"$Q2"}]]
-0:{"b":"Sn_vrMqwk6FXN9FBAttDF","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"3e41voO8e3BrrYpTAO5EJ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
