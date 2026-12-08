@@ -22,6 +22,7 @@ const nextConfig = {
     return [
       { source: "/milou-ui", destination: "/milou-ui/index.html" },
       { source: "/milou-ui/lab", destination: "/milou-ui/lab.html" },
+      { source: "/milou-ui/lab/bibliotek", destination: "/milou-ui/lab/bibliotek.html" },
       { source: "/milou-ui/lab/c/:slug([a-z-]+)", destination: "/milou-ui/lab/c/:slug.html" },
       { source: "/milou-ui/c/:slug([a-z-]+)", destination: "/milou-ui/c/:slug.html" },
     ];
