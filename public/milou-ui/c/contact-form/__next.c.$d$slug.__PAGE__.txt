@@ -1,0 +1,174 @@
+1:"$Sreact.fragment"
+2:"/milou-ui/_next/static/chunks/2qndm2ktnh4t9.js"
+3:"/milou-ui/_next/static/chunks/24c4zr50k4w45.js"
+4:I[49409,["$2","$3"],"Nav"]
+5:I[39756,["$2","$3"],"default"]
+6:I[37457,["$2","$3"],"default"]
+f:"/milou-ui/_next/static/chunks/22hmlyc9yjwrv.js"
+10:"/milou-ui/_next/static/chunks/221wjdvjiymq9.js"
+11:I[77572,["$2","$3","$f","$10"],"Tabs"]
+12:I[77572,["$2","$3","$f","$10"],"TabsList"]
+13:I[77572,["$2","$3","$f","$10"],"TabsTrigger"]
+14:I[77572,["$2","$3","$f","$10"],"TabsContent"]
+15:I[57627,["$2","$3","$f","$10"],"Demo1"]
+16:I[11648,["$2","$3","$f","$10"],"Code"]
+1d:"ViewportBoundary"
+1e:I[97367,["$2","$3"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$2","$3"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$2","$3"],"IconMark"]
+:HL["/milou-ui/_next/static/chunks/0ydiqxilyzepn.css","style"]
+8:X
+b:X
+b:C
+17:T135f,"use client";
+
+import * as React from "react";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
+
+type ContactValues = { name: string; email: string; message: string };
+type Field = keyof ContactValues | "consent";
+
+// onSubmit skickar uppgifterna; kasta ett fel om det misslyckas. Validera alltid även på servern.
+// consent: byt gärna texten och länka till er integritetspolicy.
+function ContactForm({
+  onSubmit,
+  consent = "Jag samtycker till att mina uppgifter sparas och används för att svara på mitt meddelande. Jag kan när som helst återkalla samtycket och få uppgifterna raderade.",
+  className,
+}: {
+  onSubmit: (values: ContactValues) => void | Promise<void>;
+  consent?: React.ReactNode;
+  className?: string;
+}) {
+  const id = React.useId();
+  const [errors, setErrors] = React.useState<Partial<Record<Field, string>>>({});
+  const [agreed, setAgreed] = React.useState(false);
+  const [status, setStatus] = React.useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const done = React.useRef<HTMLDivElement>(null);
+
+  const restart = React.useRef(false);
+
+  React.useEffect(() => {
+    if (status === "sent") done.current?.focus();
+    // "Skriv ett nytt meddelande" försvinner, så fokus flyttas till första fältet.
+    if (status === "idle" && restart.current) document.getElementById(id + "name")?.focus();
+    restart.current = false;
+  }, [status, id]);
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const read = (key: string) => String(data.get(key) ?? "").trim();
+    const values = { name: read("name"), email: read("email"), message: read("message") };
+
+    const next: Partial<Record<Field, string>> = {};
+    if (!values.name) next.name = "Skriv ditt namn.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) next.email = "Skriv en e-postadress, till exempel namn@foretag.se.";
+    if (!values.message) next.message = "Skriv ett meddelande.";
+    if (!agreed) next.consent = "Du behöver samtycka för att kunna skicka.";
+    setErrors(next);
+    const first = Object.keys(next)[0];
+    if (first) return form.querySelector<HTMLElement>(`#${CSS.escape(id + first)}`)?.focus();
+
+    setStatus("sending");
+    try {
+      await onSubmit(values);
+      setAgreed(false);
+      setStatus("sent");
+    } catch {
+      setStatus("failed");
+    }
+  }
+
+  const field = (name: Field) => ({
+    id: id + name,
+    name,
+    "aria-invalid": errors[name] ? true : undefined,
+    "aria-describedby": errors[name] ? `${id}${name}-error` : undefined,
+  });
+  const error = (name: Field) =>
+    errors[name] && (
+      <p id={`${id}${name}-error`} className="mt-1.5 text-sm text-destructive">
+        {errors[name]}
+      </p>
+    );
+
+  if (status === "sent")
+    return (
+      <div ref={done} tabIndex={-1} role="status" className={cn("focus-ring w-full max-w-md bg-success-soft p-6 text-success", className)}>
+        <p className="font-display text-xl font-extrabold">Tack för ditt meddelande!</p>
+        <p className="mt-2">Vi återkommer så snart vi kan.</p>
+        <Button variant="link" className="mt-2 px-0 text-success" onClick={() => {
+          restart.current = true;
+          setStatus("idle");
+        }}>
+          Skriv ett nytt meddelande
+        </Button>
+      </div>
+    );
+
+  return (
+    <form noValidate onSubmit={submit} className={cn("flex w-full max-w-md flex-col gap-5 text-left", className)}>
+      <div>
+        <Label htmlFor={id + "name"}>Namn</Label>
+        <Input {...field("name")} autoComplete="name" required />
+        {error("name")}
+      </div>
+      <div>
+        <Label htmlFor={id + "email"}>E-post</Label>
+        <Input {...field("email")} type="email" autoComplete="email" required />
+        {error("email")}
+      </div>
+      <div>
+        <Label htmlFor={id + "message"}>Meddelande</Label>
+        <Textarea {...field("message")} required />
+        {error("message")}
+      </div>
+      <div>
+        <div className="flex items-start gap-3">
+          <Checkbox {...field("consent")} required checked={agreed} onCheckedChange={(value) => setAgreed(value === true)} />
+          <label htmlFor={id + "consent"} className="text-sm">
+            {consent}
+          </label>
+        </div>
+        {error("consent")}
+      </div>
+      {status === "failed" && (
+        <p role="alert" className="bg-destructive-soft p-3 text-sm text-destructive">
+          Meddelandet kunde inte skickas. Försök igen.
+        </p>
+      )}
+      <Button type="submit" loading={status === "sending"} className="self-start">
+        Skicka
+      </Button>
+    </form>
+  );
+}
+
+export { ContactForm, type ContactValues };
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","header",null,{"className":"bg-night px-6 py-10 text-card md:px-8","children":["$","div",null,{"className":"mx-auto flex max-w-[1112px] flex-wrap items-end justify-between gap-6","children":[["$","div",null,{"className":"min-w-0","children":[["$","p",null,{"className":"kicker text-peach","children":"Milou"}],["$","h1",null,{"className":"display mt-3 break-words hyphens-auto","children":"Kontaktformulär"}],["$","p",null,{"className":"mt-3 max-w-[60ch] text-card/90","children":"Namn, e-post och meddelande med felmeddelanden, GDPR-samtycke och bekräftelse."}]]}],"$undefined"]}]}],["$","div",null,{"className":"mx-auto max-w-[1112px] space-y-10 px-6 py-10 md:px-8","children":[[["$","section","Kontaktformulär (skickar ingenting)",{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Kontaktformulär (skickar ingenting)"}],["$","$L11",null,{"defaultValue":"preview","children":[["$","$L12",null,{"aria-label":"Visning av Kontaktformulär (skickar ingenting)","children":[["$","$L13",null,{"value":"preview","children":"Förhandsvisning"}],["$","$L13",null,{"value":"code","children":"Kod"}]]}],["$","$L14",null,{"value":"preview","className":"flex min-h-48 items-center justify-center border border-t-0 border-border p-6","children":["$","$L15",null,{}]}],["$","$L14",null,{"value":"code","children":["$","$L16",null,{"label":"koden för Kontaktformulär (skickar ingenting)","code":"import { ContactForm } from \"@/components/ui/contact-form\";\n\nexport function Demo1() {\n  return <ContactForm onSubmit={() => {}} />;\n}"}]}]]}]]}]],["$","section",null,{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Hämta till din app"}],["$","div",null,{"className":"space-y-2","children":[["$","$L16","contact-form",{"label":"kommandot för contact-form","code":"npx shadcn@latest add http://localhost:4100/r/contact-form.json"}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Komponentens kod"}],["$","div",null,{"className":"space-y-2","children":[["$","$L16","contact-form",{"label":"contact-form.tsx","code":"$17"}]]}]]}],"$L18"]}]],["$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$8"}}]]
+c:[["children",{"s":{"n":"slug","t":"d","k":"contact-form","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$b","s":"$8"},"c":"$Qe"}]]
+9:[["children",{"s":"c","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/milou-ui/_next/static/chunks/0ydiqxilyzepn.css","precedence":"next"}],["$","script","script-0",{"src":"/milou-ui/_next/static/chunks/2qndm2ktnh4t9.js","async":true}],["$","script","script-1",{"src":"/milou-ui/_next/static/chunks/24c4zr50k4w45.js","async":true}]],["$","html",null,{"lang":"sv","className":"_7RYQGW_variable","children":["$","body",null,{"children":[["$","a",null,{"href":"#innehall","className":"sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-3","children":"Hoppa till innehållet"}],["$","div",null,{"className":"lg:flex","children":[["$","$L4",null,{}],["$","main",null,{"id":"innehall","className":"min-w-0 flex-1","children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"MilouUI"}],["$","meta","1",{"name":"description","content":"Milous komponentbibliotek"}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"icon","href":"/milou-ui/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$8"}},"u":"$@24","b":"T7xJAbG8wYY1aZcZ41G89"}
+25:I[22016,["$2","$3","$f","$10"],""]
+26:I[97367,["$2","$3"],"OutletBoundary"]
+18:["$","nav",null,{"aria-label":"Bläddra","className":"flex justify-between border-t border-border pt-4 font-display font-bold","children":[["$","$L25",null,{"className":"focus-ring","href":"/c/hero","children":["Förra: ","Hero"]}],["$","$L25",null,{"className":"focus-ring","href":"/c/numbered-list","children":["Nästa: ","Numrerad lista"]}]]}]
+19:["$","script","script-0",{"src":"/milou-ui/_next/static/chunks/22hmlyc9yjwrv.js","async":true}]
+1a:["$","script","script-1",{"src":"/milou-ui/_next/static/chunks/221wjdvjiymq9.js","async":true}]
+1b:["$","$L26",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+8:300
+27:null
+24:true
+8:C
+d:"$undefined"
+a:"$undefined"
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

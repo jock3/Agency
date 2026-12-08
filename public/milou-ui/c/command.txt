@@ -1,0 +1,186 @@
+1:"$Sreact.fragment"
+2:"/milou-ui/_next/static/chunks/2qndm2ktnh4t9.js"
+3:"/milou-ui/_next/static/chunks/24c4zr50k4w45.js"
+4:I[49409,["$2","$3"],"Nav"]
+5:I[39756,["$2","$3"],"default"]
+6:I[37457,["$2","$3"],"default"]
+c:I[97367,["$2","$3"],"OutletBoundary"]
+d:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2","$3"],"$f"]
+12:"MetadataBoundary"
+13:I[97367,["$2","$3"],"$12"]
+15:I[68027,["$2","$3"],"default",1]
+:HL["/milou-ui/_next/static/chunks/0ydiqxilyzepn.css","style"]
+:HL["/milou-ui/_next/static/media/7bec371fc0504c44-s.p.3b1z6aukjqr2h.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+8:X
+a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb",[["$","script","script-0",{"src":"/milou-ui/_next/static/chunks/22hmlyc9yjwrv.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/milou-ui/_next/static/chunks/221wjdvjiymq9.js","async":true,"nonce":"$undefined"}]],["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
+9:[["children",{"s":{"n":"slug","t":"d","k":"command","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$8"},"c":"$Qa"}]]
+7:[["children",{"s":"c","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$8"},"c":"$Q9"}]]
+0:{"P":null,"c":["","c","command"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/milou-ui/_next/static/chunks/0ydiqxilyzepn.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/milou-ui/_next/static/chunks/2qndm2ktnh4t9.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/milou-ui/_next/static/chunks/24c4zr50k4w45.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"sv","className":"_7RYQGW_variable","children":["$","body",null,{"children":[["$","a",null,{"href":"#innehall","className":"sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-3","children":"Hoppa till innehållet"}],["$","div",null,{"className":"lg:flex","children":[["$","$L4",null,{}],["$","main",null,{"id":"innehall","className":"min-w-0 flex-1","children":["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[["$","link","0",{"rel":"stylesheet","href":"/milou-ui/_next/static/chunks/0ydiqxilyzepn.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"T7xJAbG8wYY1aZcZ41G89"}
+16:"/milou-ui/_next/static/chunks/22hmlyc9yjwrv.js"
+17:"/milou-ui/_next/static/chunks/221wjdvjiymq9.js"
+18:I[77572,["$2","$3","$16","$17"],"Tabs"]
+19:I[77572,["$2","$3","$16","$17"],"TabsList"]
+1a:I[77572,["$2","$3","$16","$17"],"TabsTrigger"]
+1b:I[77572,["$2","$3","$16","$17"],"TabsContent"]
+1c:I[6765,["$2","$3","$16","$17"],"Demo1"]
+1d:I[11648,["$2","$3","$16","$17"],"Code"]
+8:C
+1e:T1370,"use client";
+
+import * as React from "react";
+import { Check, Search } from "lucide-react";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
+
+type CommandItem = { value: string; label: string };
+
+// Sökfält med lista. Fokus stannar i fältet, pilarna flyttar markeringen.
+// Med `selected` visas val (bock), annars är raderna kommandon.
+function Command({
+  items,
+  label,
+  onSelect,
+  selected,
+  multiple,
+}: {
+  items: CommandItem[];
+  label: string;
+  onSelect: (value: string) => void;
+  selected?: string[];
+  multiple?: boolean;
+}) {
+  const id = React.useId();
+  const [query, setQuery] = React.useState("");
+  const [index, setIndex] = React.useState(0);
+  const hits = items.filter((i) => i.label.toLocaleLowerCase("sv").includes(query.trim().toLocaleLowerCase("sv")));
+  const active = Math.min(index, hits.length - 1);
+
+  React.useEffect(() => {
+    document.getElementById(`${id}-${active}`)?.scrollIntoView({ block: "nearest" });
+  }, [id, active]);
+
+  function onKeyDown(e: React.KeyboardEvent) {
+    if (e.nativeEvent.isComposing) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (hits.length) setIndex((active + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (hits[active]) onSelect(hits[active].value);
+    }
+  }
+
+  return (
+    <div>
+      <div className="flex items-center gap-2 border-b border-input px-3 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-ring">
+        <Search aria-hidden className="size-4 shrink-0" />
+        <input
+          role="combobox"
+          aria-label={label}
+          aria-expanded
+          aria-controls={`${id}-list`}
+          aria-activedescendant={hits.length ? `${id}-${active}` : undefined}
+          aria-autocomplete="list"
+          autoComplete="off"
+          placeholder="Sök"
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setIndex(0);
+          }}
+          onKeyDown={onKeyDown}
+          className="h-11 w-full min-w-0 bg-transparent outline-none placeholder:text-muted-foreground"
+        />
+      </div>
+      <ul id={`${id}-list`} role="listbox" aria-label={label} aria-multiselectable={multiple || undefined} className="max-h-60 overflow-auto">
+        {hits.map((item, i) => {
+          const chosen = selected?.includes(item.value);
+          return (
+            <li
+              key={item.value}
+              id={`${id}-${i}`}
+              role="option"
+              aria-selected={selected ? !!chosen : i === active}
+              onPointerMove={() => setIndex(i)}
+              onPointerDown={(e) => e.preventDefault()}
+              onClick={() => onSelect(item.value)}
+              className={cn("flex min-h-10 cursor-pointer items-center justify-between gap-3 px-3", i === active && "bg-accent shadow-[inset_3px_0_0_var(--primary)]")}
+            >
+              {item.label}
+              {chosen && <Check aria-hidden className="size-4 shrink-0 text-primary" />}
+            </li>
+          );
+        })}
+      </ul>
+      <p role="status" className={hits.length ? "sr-only" : "px-3 py-3 text-muted-foreground"}>
+        {hits.length ? `${hits.length} träffar` : "Inga träffar"}
+      </p>
+    </div>
+  );
+}
+
+// Snabbsök i en ruta, öppnas med Cmd+K (Ctrl+K). Ge den också en synlig knapp: mobiler saknar tangenten.
+function CommandDialog({
+  open,
+  onOpenChange,
+  items,
+  onSelect,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  items: CommandItem[];
+  onSelect: (value: string) => void;
+}) {
+  React.useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        onOpenChange(!open);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onOpenChange]);
+
+  // Ingen DialogTrigger finns, så fokus lämnas tillbaka hit för hand.
+  const back = React.useRef<HTMLElement | null>(null);
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        title="Snabbsök"
+        onOpenAutoFocus={(e) => {
+          e.preventDefault();
+          back.current = document.activeElement as HTMLElement;
+          (e.currentTarget as HTMLElement).querySelector("input")?.focus();
+        }}
+        onCloseAutoFocus={(e) => {
+          e.preventDefault();
+          back.current?.focus();
+        }}
+      >
+        <div className="mt-4 border border-input">
+          <Command
+            label="Sök kommando"
+            items={items}
+            onSelect={(value) => {
+              onOpenChange(false);
+              onSelect(value);
+            }}
+          />
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export { Command, CommandDialog, type CommandItem };
+b:[["$","header",null,{"className":"bg-night px-6 py-10 text-card md:px-8","children":["$","div",null,{"className":"mx-auto flex max-w-[1112px] flex-wrap items-end justify-between gap-6","children":[["$","div",null,{"className":"min-w-0","children":[["$","p",null,{"className":"kicker text-peach","children":"Navigering och lager"}],["$","h1",null,{"className":"display mt-3 break-words hyphens-auto","children":"Command"}],["$","p",null,{"className":"mt-3 max-w-[60ch] text-card/90","children":"Snabbsök som öppnas med Cmd+K."}]]}],"$undefined"]}]}],["$","div",null,{"className":"mx-auto max-w-[1112px] space-y-10 px-6 py-10 md:px-8","children":[[["$","section","Snabbsök med Cmd+K",{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Snabbsök med Cmd+K"}],["$","$L18",null,{"defaultValue":"preview","children":[["$","$L19",null,{"aria-label":"Visning av Snabbsök med Cmd+K","children":[["$","$L1a",null,{"value":"preview","children":"Förhandsvisning"}],["$","$L1a",null,{"value":"code","children":"Kod"}]]}],["$","$L1b",null,{"value":"preview","className":"flex min-h-48 items-center justify-center border border-t-0 border-border p-6","children":["$","$L1c",null,{}]}],["$","$L1b",null,{"value":"code","children":["$","$L1d",null,{"label":"koden för Snabbsök med Cmd+K","code":"import * as React from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { CommandDialog } from \"@/components/ui/command\";\n\nexport function Demo1() {\n  const [open, setOpen] = React.useState(false);\n  const [chosen, setChosen] = React.useState(\"\");\n  const items = [\n    { value: \"ny\", label: \"Ny kampanj\" },\n    { value: \"rapport\", label: \"Öppna rapporter\" },\n    { value: \"tid\", label: \"Rapportera tid\" },\n    { value: \"installningar\", label: \"Inställningar\" },\n  ];\n  return (\n    <div className=\"text-center\">\n      <Button variant=\"outline\" onClick={() => setOpen(true)}>\n        Snabbsök <kbd className=\"text-xs\">⌘K / Ctrl K</kbd>\n      </Button>\n      <p role=\"status\" className=\"mt-3 text-sm text-muted-foreground\">\n        {chosen && `Du valde: ${chosen}`}\n      </p>\n      <CommandDialog open={open} onOpenChange={setOpen} items={items} onSelect={(v) => setChosen(items.find((i) => i.value === v)!.label)} />\n    </div>\n  );\n}"}]}]]}]]}]],["$","section",null,{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Hämta till din app"}],["$","div",null,{"className":"space-y-2","children":[["$","$L1d","command",{"label":"kommandot för command","code":"npx shadcn@latest add http://localhost:4100/r/command.json"}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Komponentens kod"}],["$","div",null,{"className":"space-y-2","children":[["$","$L1d","command",{"label":"command.tsx","code":"$1e"}]]}]]}],"$L1f"]}]]
+20:I[22016,["$2","$3","$16","$17"],""]
+1f:["$","nav",null,{"aria-label":"Bläddra","className":"flex justify-between border-t border-border pt-4 font-display font-bold","children":[["$","$L20",null,{"className":"focus-ring","href":"/c/combobox","children":["Förra: ","Combobox"]}],["$","$L20",null,{"className":"focus-ring","href":"/c/date-picker","children":["Nästa: ","Date Picker och Calendar"]}]]}]
+11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+21:I[27201,["$2","$3"],"IconMark"]
+e:null
+14:[["$","title","0",{"children":"MilouUI"}],["$","meta","1",{"name":"description","content":"Milous komponentbibliotek"}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"icon","href":"/milou-ui/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L21","4",{}]]

@@ -1,0 +1,251 @@
+1:"$Sreact.fragment"
+2:"/milou-ui/_next/static/chunks/2qndm2ktnh4t9.js"
+3:"/milou-ui/_next/static/chunks/24c4zr50k4w45.js"
+4:I[49409,["$2","$3"],"Nav"]
+5:I[39756,["$2","$3"],"default"]
+6:I[37457,["$2","$3"],"default"]
+c:I[97367,["$2","$3"],"OutletBoundary"]
+d:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2","$3"],"$f"]
+12:"MetadataBoundary"
+13:I[97367,["$2","$3"],"$12"]
+15:I[68027,["$2","$3"],"default",1]
+:HL["/milou-ui/_next/static/chunks/0ydiqxilyzepn.css","style"]
+:HL["/milou-ui/_next/static/media/7bec371fc0504c44-s.p.3b1z6aukjqr2h.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+8:X
+a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb",[["$","script","script-0",{"src":"/milou-ui/_next/static/chunks/22hmlyc9yjwrv.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/milou-ui/_next/static/chunks/221wjdvjiymq9.js","async":true,"nonce":"$undefined"}]],["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
+9:[["children",{"s":{"n":"slug","t":"d","k":"date-picker","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$8"},"c":"$Qa"}]]
+7:[["children",{"s":"c","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$8"},"c":"$Q9"}]]
+0:{"P":null,"c":["","c","date-picker"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/milou-ui/_next/static/chunks/0ydiqxilyzepn.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/milou-ui/_next/static/chunks/2qndm2ktnh4t9.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/milou-ui/_next/static/chunks/24c4zr50k4w45.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"sv","className":"_7RYQGW_variable","children":["$","body",null,{"children":[["$","a",null,{"href":"#innehall","className":"sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-3","children":"Hoppa till innehållet"}],["$","div",null,{"className":"lg:flex","children":[["$","$L4",null,{}],["$","main",null,{"id":"innehall","className":"min-w-0 flex-1","children":["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[["$","link","0",{"rel":"stylesheet","href":"/milou-ui/_next/static/chunks/0ydiqxilyzepn.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"T7xJAbG8wYY1aZcZ41G89"}
+16:"/milou-ui/_next/static/chunks/22hmlyc9yjwrv.js"
+17:"/milou-ui/_next/static/chunks/221wjdvjiymq9.js"
+18:I[77572,["$2","$3","$16","$17"],"Tabs"]
+19:I[77572,["$2","$3","$16","$17"],"TabsList"]
+1a:I[77572,["$2","$3","$16","$17"],"TabsTrigger"]
+1b:I[77572,["$2","$3","$16","$17"],"TabsContent"]
+1c:I[78995,["$2","$3","$16","$17"],"Demo1"]
+1d:I[11648,["$2","$3","$16","$17"],"Code"]
+1e:I[78995,["$2","$3","$16","$17"],"Demo2"]
+1f:I[78995,["$2","$3","$16","$17"],"Demo3"]
+8:C
+b:[["$","header",null,{"className":"bg-night px-6 py-10 text-card md:px-8","children":["$","div",null,{"className":"mx-auto flex max-w-[1112px] flex-wrap items-end justify-between gap-6","children":[["$","div",null,{"className":"min-w-0","children":[["$","p",null,{"className":"kicker text-peach","children":"Formulär"}],["$","h1",null,{"className":"display mt-3 break-words hyphens-auto","children":"Date Picker och Calendar"}],["$","p",null,{"className":"mt-3 max-w-[60ch] text-card/90","children":"Välj ett datum eller en period i en kalender med svenska namn och veckostart på måndag."}]]}],"$undefined"]}]}],["$","div",null,{"className":"mx-auto max-w-[1112px] space-y-10 px-6 py-10 md:px-8","children":[[["$","section","Ett datum",{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Ett datum"}],["$","$L18",null,{"defaultValue":"preview","children":[["$","$L19",null,{"aria-label":"Visning av Ett datum","children":[["$","$L1a",null,{"value":"preview","children":"Förhandsvisning"}],["$","$L1a",null,{"value":"code","children":"Kod"}]]}],["$","$L1b",null,{"value":"preview","className":"flex min-h-48 items-center justify-center border border-t-0 border-border p-6","children":["$","$L1c",null,{}]}],["$","$L1b",null,{"value":"code","children":["$","$L1d",null,{"label":"koden för Ett datum","code":"import * as React from \"react\";\nimport { Calendar, type DateRange } from \"@/components/ui/calendar\";\nimport { DatePicker } from \"@/components/ui/date-picker\";\n\nexport function Demo1() {\n  const [date, setDate] = React.useState<Date>();\n  return (\n    <div className=\"w-full max-w-xs\">\n      <DatePicker label=\"Startdatum\" value={date} onValueChange={setDate} />\n    </div>\n  );\n}"}]}]]}]]}],["$","section","Period",{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Period"}],["$","$L18",null,{"defaultValue":"preview","children":[["$","$L19",null,{"aria-label":"Visning av Period","children":[["$","$L1a",null,{"value":"preview","children":"Förhandsvisning"}],["$","$L1a",null,{"value":"code","children":"Kod"}]]}],["$","$L1b",null,{"value":"preview","className":"flex min-h-48 items-center justify-center border border-t-0 border-border p-6","children":["$","$L1e",null,{}]}],["$","$L1b",null,{"value":"code","children":["$","$L1d",null,{"label":"koden för Period","code":"import * as React from \"react\";\nimport { Calendar, type DateRange } from \"@/components/ui/calendar\";\nimport { DatePicker } from \"@/components/ui/date-picker\";\n\nexport function Demo2() {\n  const [range, setRange] = React.useState<DateRange>();\n  return (\n    <div className=\"w-full max-w-xs\">\n      <DatePicker mode=\"range\" label=\"Kampanjperiod\" value={range} onValueChange={setRange} />\n    </div>\n  );\n}"}]}]]}]]}],["$","section","Kalender direkt på sidan",{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Kalender direkt på sidan"}],["$","$L18",null,{"defaultValue":"preview","children":[["$","$L19",null,{"aria-label":"Visning av Kalender direkt på sidan","children":[["$","$L1a",null,{"value":"preview","children":"Förhandsvisning"}],["$","$L1a",null,{"value":"code","children":"Kod"}]]}],["$","$L1b",null,{"value":"preview","className":"flex min-h-48 items-center justify-center border border-t-0 border-border p-6","children":["$","$L1f",null,{}]}],["$","$L1b",null,{"value":"code","children":["$","$L1d",null,{"label":"koden för Kalender direkt på sidan","code":"import * as React from \"react\";\nimport { Calendar, type DateRange } from \"@/components/ui/calendar\";\nimport { DatePicker } from \"@/components/ui/date-picker\";\n\nexport function Demo3() {\n  const [date, setDate] = React.useState<Date>();\n  return <Calendar selected={date} onSelect={setDate} />;\n}"}]}]]}]]}]],["$","section",null,{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Hämta till din app"}],["$","div",null,{"className":"space-y-2","children":[["$","$L1d","date-picker",{"label":"kommandot för date-picker","code":"npx shadcn@latest add http://localhost:4100/r/date-picker.json"}],["$","$L1d","calendar",{"label":"kommandot för calendar","code":"npx shadcn@latest add http://localhost:4100/r/calendar.json"}]]}]]}],"$L20","$L21"]}]]
+24:I[22016,["$2","$3","$16","$17"],""]
+22:T9e7,"use client";
+
+import * as React from "react";
+import { CalendarDays } from "lucide-react";
+import { Calendar, type DateRange } from "@/components/ui/calendar";
+import { Label } from "@/components/ui/label";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+
+const short = new Intl.DateTimeFormat("sv-SE", { day: "numeric", month: "short", year: "numeric" });
+
+type Props = { label: string } & (
+  | { mode?: "single"; value?: Date; onValueChange: (date: Date) => void }
+  | { mode: "range"; value?: DateRange; onValueChange: (range: DateRange) => void }
+);
+
+function DatePicker(props: Props) {
+  const { label } = props;
+  const id = React.useId();
+  const [open, setOpen] = React.useState(false);
+  const text =
+    props.mode === "range"
+      ? props.value && `${short.format(props.value.from)} – ${props.value.to ? short.format(props.value.to) : "välj slutdatum"}`
+      : props.value && short.format(props.value);
+
+  return (
+    <div className="w-full">
+      <Label id={`${id}-label`} htmlFor={id}>
+        {label}
+      </Label>
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger
+          id={id}
+          aria-labelledby={`${id}-label ${id}-value`}
+          className="focus-ring flex min-h-11 w-full items-center justify-between gap-2 border border-input bg-card px-3 py-2 text-left"
+        >
+          <span id={`${id}-value`} className={text ? undefined : "text-muted-foreground"}>
+            {text || (props.mode === "range" ? "Välj period" : "Välj datum")}
+          </span>
+          <CalendarDays aria-hidden className="size-4 shrink-0" />
+        </PopoverTrigger>
+        <PopoverContent
+          label={label}
+          className="w-auto p-3"
+          onOpenAutoFocus={(e) => {
+            e.preventDefault();
+            (e.currentTarget as HTMLElement).querySelector<HTMLElement>('[role="grid"] [tabindex="0"]')?.focus();
+          }}
+        >
+          {props.mode === "range" ? (
+            <Calendar
+              mode="range"
+              selected={props.value}
+              onSelect={(range) => {
+                props.onValueChange(range);
+                if (range.to) setOpen(false);
+              }}
+            />
+          ) : (
+            <Calendar
+              selected={props.value}
+              onSelect={(date) => {
+                props.onValueChange(date);
+                setOpen(false);
+              }}
+            />
+          )}
+        </PopoverContent>
+      </Popover>
+    </div>
+  );
+}
+
+export { DatePicker };
+23:T1965,"use client";
+
+import * as React from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+type DateRange = { from: Date; to?: Date };
+
+type CalendarProps =
+  | { mode?: "single"; selected?: Date; onSelect: (date: Date) => void }
+  | { mode: "range"; selected?: DateRange; onSelect: (range: DateRange) => void };
+
+// Alltid lokala datum utan klockslag, så att dagen aldrig förskjuts av tidszonen.
+const day = (y: number, m: number, d: number) => new Date(y, m, d);
+const addDays = (date: Date, n: number) => day(date.getFullYear(), date.getMonth(), date.getDate() + n);
+const addMonths = (date: Date, n: number) => {
+  const last = day(date.getFullYear(), date.getMonth() + n + 1, 0);
+  return day(last.getFullYear(), last.getMonth(), Math.min(date.getDate(), last.getDate()));
+};
+const same = (a: Date, b?: Date) => !!b && a.toDateString() === b.toDateString();
+const weekday = (date: Date) => (date.getDay() + 6) % 7; // måndag = 0
+
+function weeksOf(month: Date) {
+  const first = day(month.getFullYear(), month.getMonth(), 1);
+  const length = day(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+  const start = addDays(first, -weekday(first));
+  return Array.from({ length: Math.ceil((weekday(first) + length) / 7) }, (_, w) => Array.from({ length: 7 }, (_, d) => addDays(start, w * 7 + d)));
+}
+
+const monthName = new Intl.DateTimeFormat("sv-SE", { month: "long", year: "numeric" });
+const fullName = new Intl.DateTimeFormat("sv-SE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
+const subscribe = () => () => {};
+const navClass = "focus-ring flex size-10 items-center justify-center hover:bg-muted";
+
+function Calendar(props: CalendarProps) {
+  const range = props.mode === "range" ? props.selected : undefined;
+  const start = props.mode === "range" ? props.selected?.from : props.selected;
+  // Dagens datum finns bara i webbläsaren, annars fryser en förbyggd sida byggdagen.
+  const todayKey = React.useSyncExternalStore(subscribe, () => new Date().toDateString(), () => "");
+  const today = todayKey ? new Date(todayKey) : undefined;
+  const [picked, setFocus] = React.useState(() => start && day(start.getFullYear(), start.getMonth(), start.getDate()));
+  const focus = picked ?? today;
+  const grid = React.useRef<HTMLTableElement>(null);
+  const moved = React.useRef(false);
+  const titleId = React.useId();
+
+  React.useEffect(() => {
+    if (moved.current) grid.current?.querySelector<HTMLButtonElement>('[tabindex="0"]')?.focus();
+    moved.current = false;
+  }, [picked]);
+
+  if (!focus) return <div className="h-84 w-70 max-w-full" />;
+  const shown = focus;
+
+  function pick(date: Date) {
+    setFocus(date);
+    if (props.mode !== "range") return props.onSelect(date);
+    if (!range || range.to) props.onSelect({ from: date });
+    else props.onSelect(date < range.from ? { from: date, to: range.from } : { from: range.from, to: date });
+  }
+
+  function onKeyDown(e: React.KeyboardEvent) {
+    const next = {
+      ArrowLeft: () => addDays(shown, -1),
+      ArrowRight: () => addDays(shown, 1),
+      ArrowUp: () => addDays(shown, -7),
+      ArrowDown: () => addDays(shown, 7),
+      Home: () => addDays(shown, -weekday(shown)),
+      End: () => addDays(shown, 6 - weekday(shown)),
+      PageUp: () => addMonths(shown, e.shiftKey ? -12 : -1),
+      PageDown: () => addMonths(shown, e.shiftKey ? 12 : 1),
+    }[e.key];
+    if (!next) return;
+    e.preventDefault();
+    moved.current = true;
+    setFocus(next());
+  }
+
+  return (
+    <div className="w-70 max-w-full">
+      <div className="mb-2 flex items-center justify-between">
+        <button type="button" aria-label="Föregående månad" className={navClass} onClick={() => setFocus(addMonths(shown, -1))}>
+          <ChevronLeft aria-hidden className="size-4" />
+        </button>
+        <div id={titleId} aria-live="polite" className="font-display font-bold first-letter:uppercase">
+          {monthName.format(shown)}
+        </div>
+        <button type="button" aria-label="Nästa månad" className={navClass} onClick={() => setFocus(addMonths(shown, 1))}>
+          <ChevronRight aria-hidden className="size-4" />
+        </button>
+      </div>
+      <table ref={grid} role="grid" aria-labelledby={titleId} aria-multiselectable={props.mode === "range" || undefined} className="w-full table-fixed border-collapse text-center text-sm tabular-nums">
+        <thead>
+          <tr>
+            {weekdays.map((name) => (
+              <th key={name} scope="col" abbr={name} className="py-1 font-bold text-muted-foreground">
+                <span aria-hidden>{name.slice(0, 2)}</span>
+                <span className="sr-only">{name}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody onKeyDown={onKeyDown}>
+          {weeksOf(shown).map((week) => (
+            <tr key={week[0].toDateString()}>
+              {week.map((date) => {
+                const end = same(date, start) || same(date, range?.to);
+                const between = !!range?.to && date > range.from && date < range.to;
+                const outside = date.getMonth() !== shown.getMonth();
+                return (
+                  <td key={date.toDateString()} aria-selected={end || between} className="p-0">
+                    <button
+                      type="button"
+                      tabIndex={same(date, shown) ? 0 : -1}
+                      aria-label={fullName.format(date)}
+                      aria-current={same(date, today) ? "date" : undefined}
+                      onClick={() => pick(date)}
+                      className={cn(
+                        "focus-ring relative flex h-10 w-full items-center justify-center hover:bg-muted focus-visible:z-10 aria-[current=date]:font-extrabold aria-[current=date]:underline aria-[current=date]:underline-offset-4",
+                        outside && "text-muted-foreground",
+                        between && "bg-accent text-accent-foreground hover:bg-peach",
+                        end && "bg-primary text-primary-foreground hover:bg-primary-hover"
+                      )}
+                    >
+                      {date.getDate()}
+                    </button>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export { Calendar, weeksOf, addMonths, type DateRange };
+20:["$","section",null,{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Komponentens kod"}],["$","div",null,{"className":"space-y-2","children":[["$","$L1d","date-picker",{"label":"date-picker.tsx","code":"$22"}],["$","$L1d","calendar",{"label":"calendar.tsx","code":"$23"}]]}]]}]
+21:["$","nav",null,{"aria-label":"Bläddra","className":"flex justify-between border-t border-border pt-4 font-display font-bold","children":[["$","$L24",null,{"className":"focus-ring","href":"/c/command","children":["Förra: ","Command"]}],["$","$L24",null,{"className":"focus-ring","href":"/c/time-picker","children":["Nästa: ","Time Picker"]}]]}]
+11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+25:I[27201,["$2","$3"],"IconMark"]
+e:null
+14:[["$","title","0",{"children":"MilouUI"}],["$","meta","1",{"name":"description","content":"Milous komponentbibliotek"}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"icon","href":"/milou-ui/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L25","4",{}]]

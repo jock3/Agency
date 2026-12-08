@@ -1,0 +1,104 @@
+1:"$Sreact.fragment"
+2:"/milou-ui/_next/static/chunks/2qndm2ktnh4t9.js"
+3:"/milou-ui/_next/static/chunks/24c4zr50k4w45.js"
+4:I[49409,["$2","$3"],"Nav"]
+5:I[39756,["$2","$3"],"default"]
+6:I[37457,["$2","$3"],"default"]
+f:"/milou-ui/_next/static/chunks/22hmlyc9yjwrv.js"
+10:"/milou-ui/_next/static/chunks/221wjdvjiymq9.js"
+11:I[77572,["$2","$3","$f","$10"],"Tabs"]
+12:I[77572,["$2","$3","$f","$10"],"TabsList"]
+13:I[77572,["$2","$3","$f","$10"],"TabsTrigger"]
+14:I[77572,["$2","$3","$f","$10"],"TabsContent"]
+15:I[66196,["$2","$3","$f","$10"],"Demo1"]
+16:I[11648,["$2","$3","$f","$10"],"Code"]
+22:"ViewportBoundary"
+23:I[97367,["$2","$3"],"$22"]
+24:"MetadataBoundary"
+25:I[97367,["$2","$3"],"$24"]
+26:"$Sreact.suspense"
+27:I[27201,["$2","$3"],"IconMark"]
+:HL["/milou-ui/_next/static/chunks/0ydiqxilyzepn.css","style"]
+8:X
+b:X
+b:C
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","header",null,{"className":"bg-night px-6 py-10 text-card md:px-8","children":["$","div",null,{"className":"mx-auto flex max-w-[1112px] flex-wrap items-end justify-between gap-6","children":[["$","div",null,{"className":"min-w-0","children":[["$","p",null,{"className":"kicker text-peach","children":"Formulär"}],["$","h1",null,{"className":"display mt-3 break-words hyphens-auto","children":"Combobox"}],["$","p",null,{"className":"mt-3 max-w-[60ch] text-card/90","children":"Rullgardin man kan söka i, med ett eller flera val."}]]}],"$undefined"]}]}],["$","div",null,{"className":"mx-auto max-w-[1112px] space-y-10 px-6 py-10 md:px-8","children":[[["$","section","Ett val",{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Ett val"}],["$","$L11",null,{"defaultValue":"preview","children":[["$","$L12",null,{"aria-label":"Visning av Ett val","children":[["$","$L13",null,{"value":"preview","children":"Förhandsvisning"}],["$","$L13",null,{"value":"code","children":"Kod"}]]}],["$","$L14",null,{"value":"preview","className":"flex min-h-48 items-center justify-center border border-t-0 border-border p-6","children":["$","$L15",null,{}]}],["$","$L14",null,{"value":"code","children":["$","$L16",null,{"label":"koden för Ett val","code":"import * as React from \"react\";\nimport { Combobox } from \"@/components/ui/combobox\";\n\nconst channels = [\n  { value: \"meta\", label: \"Meta\" },\n  { value: \"tiktok\", label: \"TikTok\" },\n  { value: \"linkedin\", label: \"LinkedIn\" },\n  { value: \"snapchat\", label: \"Snapchat\" },\n  { value: \"google\", label: \"Google Ads\" },\n];\n\nexport function Demo1() {\n  const [value, setValue] = React.useState(\"\");\n  return (\n    <div className=\"w-full max-w-xs\">\n      <Combobox label=\"Kanal\" placeholder=\"Välj kanal\" items={channels} value={value} onValueChange={setValue} />\n    </div>\n  );\n}"}]}]]}]]}],["$","section","Flera val",{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Flera val"}],["$","$L11",null,{"defaultValue":"preview","children":[["$","$L12",null,{"aria-label":"Visning av Flera val","children":["$L17","$L18"]}],"$L19","$L1a"]}]]}]],"$L1b","$L1c","$L1d"]}]],["$L1e","$L1f"],"$L20"]}],"p":"$@21","v":null,"s":"$8"}}]]
+c:[["children",{"s":{"n":"slug","t":"d","k":"combobox","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$b","s":"$8"},"c":"$Qe"}]]
+9:[["children",{"s":"c","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/milou-ui/_next/static/chunks/0ydiqxilyzepn.css","precedence":"next"}],["$","script","script-0",{"src":"/milou-ui/_next/static/chunks/2qndm2ktnh4t9.js","async":true}],["$","script","script-1",{"src":"/milou-ui/_next/static/chunks/24c4zr50k4w45.js","async":true}]],["$","html",null,{"lang":"sv","className":"_7RYQGW_variable","children":["$","body",null,{"children":[["$","a",null,{"href":"#innehall","className":"sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-3","children":"Hoppa till innehållet"}],["$","div",null,{"className":"lg:flex","children":[["$","$L4",null,{}],["$","main",null,{"id":"innehall","className":"min-w-0 flex-1","children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L23",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L25",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$26",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"MilouUI"}],["$","meta","1",{"name":"description","content":"Milous komponentbibliotek"}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"icon","href":"/milou-ui/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L27","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@28","v":null,"s":"$8"}},"u":"$@29","b":"T7xJAbG8wYY1aZcZ41G89"}
+2a:I[66196,["$2","$3","$f","$10"],"Demo2"]
+2c:I[22016,["$2","$3","$f","$10"],""]
+2d:I[97367,["$2","$3"],"OutletBoundary"]
+17:["$","$L13",null,{"value":"preview","children":"Förhandsvisning"}]
+18:["$","$L13",null,{"value":"code","children":"Kod"}]
+19:["$","$L14",null,{"value":"preview","className":"flex min-h-48 items-center justify-center border border-t-0 border-border p-6","children":["$","$L2a",null,{}]}]
+1a:["$","$L14",null,{"value":"code","children":["$","$L16",null,{"label":"koden för Flera val","code":"import * as React from \"react\";\nimport { Combobox } from \"@/components/ui/combobox\";\n\nconst channels = [\n  { value: \"meta\", label: \"Meta\" },\n  { value: \"tiktok\", label: \"TikTok\" },\n  { value: \"linkedin\", label: \"LinkedIn\" },\n  { value: \"snapchat\", label: \"Snapchat\" },\n  { value: \"google\", label: \"Google Ads\" },\n];\n\nexport function Demo2() {\n  const [value, setValue] = React.useState<string[]>([\"meta\"]);\n  return (\n    <div className=\"w-full max-w-xs\">\n      <Combobox multiple label=\"Kanaler\" placeholder=\"Välj kanaler\" items={channels} value={value} onValueChange={setValue} />\n    </div>\n  );\n}"}]}]
+1b:["$","section",null,{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Hämta till din app"}],["$","div",null,{"className":"space-y-2","children":[["$","$L16","combobox",{"label":"kommandot för combobox","code":"npx shadcn@latest add http://localhost:4100/r/combobox.json"}]]}]]}]
+2b:T83b,"use client";
+
+import * as React from "react";
+import { ChevronDown } from "lucide-react";
+import { Command, type CommandItem } from "@/components/ui/command";
+import { Label } from "@/components/ui/label";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+
+type Props = { label: string; items: CommandItem[]; placeholder?: string } & (
+  | { multiple?: false; value: string; onValueChange: (value: string) => void }
+  | { multiple: true; value: string[]; onValueChange: (value: string[]) => void }
+);
+
+function Combobox(props: Props) {
+  const { label, items, placeholder = "Välj" } = props;
+  const id = React.useId();
+  const [open, setOpen] = React.useState(false);
+  const selected = props.multiple ? props.value : props.value ? [props.value] : [];
+  const text = items.filter((i) => selected.includes(i.value)).map((i) => i.label).join(", ");
+
+  function select(value: string) {
+    if (props.multiple) {
+      props.onValueChange(selected.includes(value) ? selected.filter((v) => v !== value) : [...selected, value]);
+    } else {
+      props.onValueChange(value);
+      setOpen(false);
+    }
+  }
+
+  return (
+    <div className="w-full">
+      <Label id={`${id}-label`} htmlFor={id}>
+        {label}
+      </Label>
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger
+          id={id}
+          aria-labelledby={`${id}-label ${id}-value`}
+          className="focus-ring flex min-h-11 w-full items-center justify-between gap-2 border border-input bg-card px-3 py-2 text-left"
+        >
+          <span id={`${id}-value`} className={text ? "min-w-0" : "text-muted-foreground"}>
+            {text || placeholder}
+          </span>
+          <ChevronDown aria-hidden className="size-4 shrink-0" />
+        </PopoverTrigger>
+        <PopoverContent label={label} className="w-(--radix-popover-trigger-width) p-0">
+          <Command label={`Sök i ${label.toLocaleLowerCase("sv")}`} items={items} selected={selected} multiple={props.multiple} onSelect={select} />
+        </PopoverContent>
+      </Popover>
+    </div>
+  );
+}
+
+export { Combobox };
+1c:["$","section",null,{"children":[["$","h2",null,{"className":"mb-3 text-xl font-extrabold","children":"Komponentens kod"}],["$","div",null,{"className":"space-y-2","children":[["$","$L16","combobox",{"label":"combobox.tsx","code":"$2b"}]]}]]}]
+1d:["$","nav",null,{"aria-label":"Bläddra","className":"flex justify-between border-t border-border pt-4 font-display font-bold","children":[["$","$L2c",null,{"className":"focus-ring","href":"/c/popover","children":["Förra: ","Popover"]}],["$","$L2c",null,{"className":"focus-ring","href":"/c/command","children":["Nästa: ","Command"]}]]}]
+1e:["$","script","script-0",{"src":"/milou-ui/_next/static/chunks/22hmlyc9yjwrv.js","async":true}]
+1f:["$","script","script-1",{"src":"/milou-ui/_next/static/chunks/221wjdvjiymq9.js","async":true}]
+20:["$","$L2d",null,{"children":["$","$26",null,{"name":"Next.MetadataOutlet","children":"$@2e"}]}]
+8:300
+2e:null
+29:true
+8:C
+d:"$undefined"
+a:"$undefined"
+7:"$undefined"
+28:"$undefined"
+21:"$undefined"
